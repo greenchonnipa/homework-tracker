@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作业追踪 · ชลราษฎรอำรุง ม.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C0392B;--red2:#E74C3C;--gold:#D4A017;--gold2:#F0C040;--cream:#FDF6E3;--paper:#FAF0DC;--ink:#2C1810;--ink2:#5C3D2E;--green:#27AE60;--orange:#E67E22;--blue:#2980B9;--sh:rgba(44,24,16,0.12);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);font-family:'Noto Sans Thai',sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 15% 15%,rgba(192,57,43,.06),transparent 50%),radial-gradient(circle at 85% 85%,rgba(212,160,23,.07),transparent 50%);pointer-events:none;z-index:0;}
+.cnr{position:fixed;width:90px;height:90px;opacity:.14;pointer-events:none;z-index:0;}
+.cnr-tl{top:0;left:0;}.cnr-tr{top:0;right:0;transform:scaleX(-1);}.cnr-bl{bottom:0;left:0;transform:scaleY(-1);}.cnr-br{bottom:0;right:0;transform:scale(-1);}
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:18px 13px 60px;}
+.hdr{text-align:center;padding:22px 16px 18px;background:var(--red);border-radius:16px;box-shadow:0 8px 28px rgba(192,57,43,.3);margin-bottom:18px;overflow:hidden;position:relative;}
+.hdr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,.03) 8px,rgba(255,255,255,.03) 16px);}
+.hdr-deco{font-family:'Ma Shan Zheng',cursive;font-size:11px;color:var(--gold2);letter-spacing:4px;margin-bottom:3px;opacity:.85;}
+.hdr h1{font-family:'Ma Shan Zheng',cursive;font-size:32px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.2);}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,.7);margin-top:3px;}
+.lan{display:inline-block;animation:sw 3s ease-in-out infinite;font-size:22px;}
+.lan:nth-child(2){animation-delay:.5s;}
+@keyframes sw{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+.card{background:var(--paper);border:1.5px solid rgba(212,160,23,.35);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px var(--sh);}
+.card h2{font-family:'Ma Shan Zheng',cursive;font-size:19px;color:var(--red);margin-bottom:11px;display:flex;align-items:center;gap:7px;}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid rgba(212,160,23,.45);border-radius:10px;background:#fff;font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--red);}
+input::placeholder{color:#bbb;}
+.btn{padding:9px 16px;border-radius:10px;border:none;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn:active{transform:scale(.96);}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 3px 10px rgba(192,57,43,.3);}.btn-red:hover{background:var(--red2);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-outline{background:transparent;border:1.5px solid var(--red);color:var(--red);}.btn-outline:hover{background:var(--red);color:#fff;}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:8px;}
+.btn-danger{background:#E74C3C;color:#fff;}
+.profile{display:none;border-radius:16px;padding:14px 16px;margin-bottom:14px;}
+.profile.show{display:block;}
+.profile-stu{background:linear-gradient(135deg,var(--red),#7B241C);color:#fff;box-shadow:0 6px 20px rgba(192,57,43,.35);}
+.profile-tch{background:linear-gradient(135deg,#1a5276,#154360);color:#fff;box-shadow:0 6px 20px rgba(26,82,118,.35);}
+.profile-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;}
+.profile-avatar{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid rgba(255,255,255,.3);}
+.profile-name{font-size:16px;font-weight:700;line-height:1.2;}
+.profile-prefix{font-size:11px;opacity:.75;margin-bottom:1px;}
+.profile-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.profile-tag{background:rgba(255,255,255,.18);border-radius:20px;padding:3px 11px;font-size:12px;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px;}
+.stat{background:var(--paper);border:1px solid rgba(212,160,23,.3);border-radius:12px;padding:10px 6px;text-align:center;}
+.stat-n{font-family:'Ma Shan Zheng',cursive;font-size:26px;line-height:1;margin-bottom:2px;}
+.stat-l{font-size:11px;color:var(--ink2);}
+.tabs{display:flex;gap:5px;background:var(--paper);padding:5px;border-radius:12px;border:1px solid rgba(212,160,23,.3);margin-bottom:12px;}
+.tab{flex:1;padding:7px 3px;text-align:center;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;background:transparent;font-family:inherit;color:var(--ink2);transition:all .2s;}
+.tab.active{background:var(--red);color:#fff;box-shadow:0 2px 8px rgba(192,57,43,.3);}
+.panel{display:none;}.panel.active{display:block;}
+.div{display:flex;align-items:center;gap:8px;margin:3px 0 11px;color:var(--gold);font-size:15px;}
+.div::before,.div::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(212,160,23,.5),transparent);}
+.hw{background:var(--paper);border:1.5px solid rgba(212,160,23,.3);border-radius:14px;padding:13px 15px;margin-bottom:9px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.hw:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--sh);}
+.hw::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:14px 0 0 14px;}
+.hw.urgent::before{background:#E74C3C;}.hw.soon::before{background:var(--orange);}.hw.normal::before{background:var(--green);}.hw.done::before{background:#95A5A6;}.hw.done{opacity:.65;}
+.hw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.hw-title{font-size:15px;font-weight:700;flex:1;}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.bu{background:#FDECEA;color:#C0392B;border:1px solid #FADBD8;}
+.bs{background:#FEF5E7;color:#E67E22;border:1px solid #FDEBD0;}
+.bn{background:#EAFAF1;color:#27AE60;border:1px solid #D5F5E3;}
+.bd{background:#F2F3F4;color:#7F8C8D;border:1px solid #E5E7E9;}
+.hw-meta{display:flex;gap:10px;font-size:12px;color:var(--ink2);flex-wrap:wrap;margin-bottom:7px;}
+.hw-det{font-size:12px;color:#6d4c41;background:rgba(212,160,23,.08);padding:6px 10px;border-radius:8px;border-left:3px solid rgba(212,160,23,.4);}
+.hw-id{font-size:10px;color:#bbb;font-family:monospace;margin-top:5px;}
+.file-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.3);color:var(--green);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;margin-top:6px;text-decoration:none;cursor:pointer;}
+.file-badge:hover{background:rgba(39,174,96,.2);}
+.ts-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:12px;margin-left:4px;}
+.ts-ontime{background:#EAFAF1;color:var(--green);border:1px solid #D5F5E3;}
+.ts-late{background:#FDECEA;color:#C0392B;border:1px solid #FADBD8;}
+.sub-row{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--paper);border:1px solid rgba(212,160,23,.22);border-radius:10px;margin-bottom:6px;font-size:13px;}
+.sub-row .sn{font-weight:600;}.sub-row .sm{font-size:11px;color:#888;margin-top:1px;}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--paper);border-radius:16px;padding:18px;width:100%;max-width:640px;box-shadow:0 16px 48px rgba(0,0,0,.3);margin:auto;}
+.modal h3{font-family:'Ma Shan Zheng',cursive;font-size:20px;color:var(--red);margin-bottom:4px;}
+.modal-sub{font-size:13px;color:var(--ink2);margin-bottom:14px;}
+.fg{margin-bottom:10px;}.fg label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.rep-hw{margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed rgba(212,160,23,.3);}
+.rep-title{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.rep-bar{height:7px;background:#eee;border-radius:4px;margin-bottom:5px;overflow:hidden;}
+.rep-fill{height:100%;border-radius:4px;background:var(--green);transition:width .6s;}
+.room-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.room-tab{padding:5px 12px;border-radius:20px;border:1.5px solid rgba(212,160,23,.45);background:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink2);transition:all .2s;}
+.room-tab.active{background:var(--red);color:#fff;border-color:var(--red);}
+.checklist-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;}
+.checklist-header span{font-size:12px;color:var(--ink2);}
+.stu-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:50vh;overflow-y:auto;padding-right:2px;}
+.stu-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1.5px solid #eee;border-radius:10px;cursor:pointer;transition:all .15s;user-select:none;}
+.stu-item:hover{border-color:rgba(39,174,96,.4);background:#f0faf4;}
+.stu-item.checked{background:#EAFAF1;border-color:var(--green);}
+.stu-item.checked .stu-cb{background:var(--green);border-color:var(--green);}
+.stu-item.checked .stu-cb::after{content:'✓';color:#fff;font-size:11px;font-weight:900;}
+.stu-cb{width:20px;height:20px;border-radius:5px;border:2px solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.stu-info{flex:1;min-width:0;}
+.stu-num{font-size:10px;color:#aaa;line-height:1;}
+.stu-name{font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stu-item.already{background:#f5f5f5;opacity:.6;cursor:default;}
+.stu-item.already .stu-cb{background:#ccc;border-color:#ccc;}
+.stu-item.already .stu-cb::after{content:'✓';color:#fff;font-size:11px;font-weight:900;}
+.checklist-progress{height:6px;background:#eee;border-radius:3px;margin-bottom:10px;overflow:hidden;}
+.checklist-progress-fill{height:100%;border-radius:3px;background:var(--green);transition:width .3s;}
+
+/* Loading overlay */
+.loading{position:fixed;inset:0;background:rgba(253,246,227,.85);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.loading.hide{display:none;}
+.spinner{width:40px;height:40px;border:4px solid rgba(192,57,43,.2);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-text{font-size:14px;color:var(--ink2);}
+.pw-row{display:flex;gap:8px;align-items:center;}.pw-row input{flex:1;}
+.pw-hint{font-size:11px;color:#aaa;margin-top:5px;}
+.err-msg{font-size:12px;color:var(--red2);margin-top:5px;display:none;}.err-msg.show{display:block;}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:9px 20px;border-radius:30px;font-size:13px;z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.empty{text-align:center;padding:32px 14px;color:var(--ink2);}
+.empty-icon{font-size:42px;margin-bottom:9px;}.empty p{font-size:13px;}
+.sync-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;}
+.sync-ok{background:var(--green);}.sync-err{background:var(--red2);}
+@media(max-width:480px){.stu-list{grid-template-columns:1fr;}.fg-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<svg class="cnr cnr-tl" viewBox="0 0 100 100" fill="none"><path d="M8 8L92 8L92 16L16 16L16 92L8 92Z" fill="#C0392B"/><path d="M22 22L78 22L78 30L30 30L30 78L22 78Z" fill="#D4A017"/><circle cx="50" cy="50" r="7" fill="#C0392B"/></svg>
+<svg class="cnr cnr-tr" viewBox="0 0 100 100" fill="none"><path d="M8 8L92 8L92 16L16 16L16 92L8 92Z" fill="#C0392B"/><path d="M22 22L78 22L78 30L30 30L30 78L22 78Z" fill="#D4A017"/></svg>
+<svg class="cnr cnr-bl" viewBox="0 0 100 100" fill="none"><path d="M8 8L92 8L92 16L16 16L16 92L8 92Z" fill="#C0392B"/><path d="M22 22L78 22L78 30L30 30L30 78L22 78Z" fill="#D4A017"/></svg>
+<svg class="cnr cnr-br" viewBox="0 0 100 100" fill="none"><path d="M8 8L92 8L92 16L16 16L16 92L8 92Z" fill="#C0392B"/><path d="M22 22L78 22L78 30L30 30L30 78L22 78Z" fill="#D4A017"/></svg>
+
+<!-- Loading -->
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">กำลังเชื่อมต่อ Firebase...</div>
+</div>
+
+<div class="wrap">
+<div class="hdr">
+  <div class="hdr-deco"><span class="lan">🏮</span>&nbsp;学习加油&nbsp;<span class="lan">🏮</span></div>
+  <h1>作业追踪系统</h1>
+  <div class="hdr-sub">โรงเรียนชลราษฎรอำรุง • ชั้นมัธยมศึกษาปีที่ 2 • ปีการศึกษา 2569
+    <span id="syncStatus" style="margin-left:8px;"></span>
+  </div>
+</div>
+
+<!-- Login -->
+<div class="card" id="loginCard" style="display:none;">
+  <h2>🔐 เข้าสู่ระบบ</h2>
+  <div class="fg">
+    <label>รหัสประจำตัวนักเรียน</label>
+    <div class="pw-row">
+      <input type="text" id="idInput" placeholder="เช่น 53161" maxlength="6" inputmode="numeric">
+      <button class="btn btn-red" onclick="login()">เข้าระบบ</button>
+    </div>
+    <div class="pw-hint">ครู: ใส่รหัสพิเศษ 6 หลัก</div>
+    <div class="err-msg" id="errMsg">❌ รหัสไม่ถูกต้อง กรุณาตรวจสอบใหม่</div>
+  </div>
+</div>
+
+<!-- Student Profile -->
+<div class="profile profile-stu" id="profileCard">
+  <div class="profile-top">
+    <div class="profile-avatar" id="pAvatar">🎒</div>
+    <div style="flex:1;">
+      <div class="profile-prefix" id="pPrefix"></div>
+      <div class="profile-name" id="pName"></div>
+    </div>
+    <button class="btn btn-sm btn-outline" onclick="logout()" style="color:#fff;border-color:rgba(255,255,255,.4);flex-shrink:0;">ออกจากระบบ</button>
+  </div>
+  <div class="profile-meta">
+    <div class="profile-tag">🏫 <span id="pRoom"></span></div>
+    <div class="profile-tag">🔢 เลขที่ <span id="pSeat"></span></div>
+    <div class="profile-tag">🪪 <span id="pId"></span></div>
+  </div>
+</div>
+
+<!-- Teacher Profile -->
+<div class="profile profile-tch" id="teacherCard">
+  <div class="profile-top">
+    <div class="profile-avatar">👩‍🏫</div>
+    <div style="flex:1;">
+      <div class="profile-prefix" style="opacity:.75;">ผู้สอน</div>
+      <div class="profile-name">โหมดครู • ม.2/3–14</div>
+    </div>
+    <button class="btn btn-sm btn-outline" onclick="logout()" style="color:#fff;border-color:rgba(255,255,255,.4);flex-shrink:0;">ออกจากระบบ</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats" id="statsBar" style="display:none;">
+  <div class="stat"><div class="stat-n" id="stTotal" style="color:var(--red)">0</div><div class="stat-l">งานทั้งหมด</div></div>
+  <div class="stat"><div class="stat-n" id="stPend" style="color:var(--orange)">0</div><div class="stat-l">ยังไม่ส่ง</div></div>
+  <div class="stat"><div class="stat-n" id="stDone" style="color:var(--green)">0</div><div class="stat-l">ส่งแล้ว</div></div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs" id="tabsBar" style="display:none;">
+  <button class="tab active" id="tabPending" onclick="showTab('pending')">📋 งานค้าง</button>
+  <button class="tab" id="tabAll" onclick="showTab('all')">📚 ทั้งหมด</button>
+  <button class="tab" id="tabTeacher" onclick="showTab('teacher')" style="display:none;">🎓 ครู</button>
+</div>
+
+<div class="panel active" id="panel-pending"><div class="div">🌸</div><div id="pendingList"></div></div>
+<div class="panel" id="panel-all"><div class="div">🌸</div><div id="allList"></div></div>
+<div class="panel" id="panel-teacher">
+  <div class="div">🌸</div>
+  <div class="card">
+    <h2>➕ เพิ่มงานใหม่</h2>
+    <div class="fg-row">
+      <div class="fg"><label>รหัสงาน</label><input type="text" id="fId" placeholder="HW001"></div>
+      <div class="fg"><label>วิชา</label><input type="text" id="fSubj" placeholder="คณิตศาสตร์"></div>
+    </div>
+    <div class="fg"><label>ชื่องาน</label><input type="text" id="fTitle" placeholder="แบบฝึกหัดบทที่ 5"></div>
+    <div class="fg"><label>รายละเอียด</label><input type="text" id="fDetail" placeholder="โจทย์ข้อ 1-10 หน้า 58"></div>
+    <div class="fg-row">
+      <div class="fg"><label>วันครบกำหนด</label><input type="date" id="fDate"></div>
+      <div class="fg"><label>ห้อง (ว่าง = ทุกห้อง)</label><input type="text" id="fRoom" placeholder="เช่น 3"></div>
+    </div>
+    <div class="fg">
+      <label>🔗 ลิงก์ไฟล์ใบงาน (ไม่บังคับ)</label>
+      <input type="url" id="fFileUrl" placeholder="วางลิงก์ Google Drive, OneDrive หรือ URL ไฟล์...">
+      <div style="font-size:11px;color:#aaa;margin-top:4px;">💡 Google Drive: เปิดไฟล์ → แชร์ → "ทุกคนที่มีลิงก์" → คัดลอกลิงก์</div>
+    </div>
+    <button class="btn btn-red" style="width:100%;margin-top:4px;" onclick="addHW()">เพิ่มงาน ➕</button>
+  </div>
+  <div class="card" style="margin-top:0;"><h2>📊 รายงานการส่งงาน</h2><div id="teacherRep"></div></div>
+</div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <h3>✏️ แก้ไขงาน</h3>
+    <div class="fg-row">
+      <div class="fg"><label>รหัสงาน</label><input type="text" id="eId"></div>
+      <div class="fg"><label>วิชา</label><input type="text" id="eSubj"></div>
+    </div>
+    <div class="fg"><label>ชื่องาน</label><input type="text" id="eTitle"></div>
+    <div class="fg"><label>รายละเอียด</label><input type="text" id="eDetail"></div>
+    <div class="fg-row">
+      <div class="fg"><label>วันครบกำหนด</label><input type="date" id="eDate"></div>
+      <div class="fg"><label>ห้อง</label><input type="text" id="eRoom" placeholder="ว่าง = ทุกห้อง"></div>
+    </div>
+    <div class="fg"><label>สถานะ</label>
+      <select id="eStatus"><option value="เปิด">เปิด</option><option value="ปิด">ปิด</option></select>
+    </div>
+    <div class="fg">
+      <label>🔗 เปลี่ยนลิงก์ไฟล์ (ว่างไว้ = ใช้ลิงก์เดิม)</label>
+      <input type="url" id="eFileUrl" placeholder="วางลิงก์ใหม่ หรือว่างไว้ถ้าไม่เปลี่ยน...">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-red" style="flex:1;" onclick="saveEdit()">💾 บันทึก</button>
+      <button class="btn btn-outline" onclick="closeModal('editModal')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checklist Modal -->
+<div class="modal-bg" id="checkModal">
+  <div class="modal">
+    <h3>✅ บันทึกการส่งงาน</h3>
+    <div class="modal-sub" id="checkHwInfo"></div>
+    <div class="room-tabs" id="roomTabs"></div>
+    <div class="checklist-progress"><div class="checklist-progress-fill" id="checkProgress"></div></div>
+    <div class="checklist-header">
+      <span id="checkCount"></span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" style="background:var(--gold);color:#fff;" onclick="selectAll()">เลือกทั้งหมด</button>
+        <button class="btn btn-sm btn-outline" onclick="clearAll()">ล้าง</button>
+      </div>
+    </div>
+    <div class="stu-list" id="stuList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-green" style="flex:1;" onclick="saveChecklist()">💾 บันทึกที่เลือก</button>
+      <button class="btn btn-outline" onclick="closeModal('checkModal')">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, set, push, remove, update }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCI7cdbOab9rF_REW90aHHP-irUBkX9vUU",
+  authDomain: "cra-homework-2569.firebaseapp.com",
+  projectId: "cra-homework-2569",
+  storageBucket: "cra-homework-2569.firebasestorage.app",
+  messagingSenderId: "1098631737759",
+  appId: "1:1098631737759:web:b8a6f3b94811c892de8daa",
+  databaseURL: "https://cra-homework-2569-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+
+const app      = initializeApp(firebaseConfig);
+const db       = getDatabase(app);
+
+
+// ─── Student / Room data ───────────────────────────────────────────────
+const STUDENTS = {
+  53161:{n:'กิตติเดช พรมีไชย',r:3,s:1,p:'เด็กชาย'},
+  53162:{n:'คุณวรรธน์ ตั๊นสวัสดิ์',r:3,s:2,p:'เด็กชาย'},
+  53163:{n:'เจษฎ์กิตติ บุญประดับ',r:3,s:3,p:'เด็กชาย'},
+  53164:{n:'ณัฏฐกิตติ์ เทียมเจริญ',r:3,s:4,p:'เด็กชาย'},
+  53165:{n:'ธนัช ปัญญารัตนะ',r:3,s:5,p:'เด็กชาย'},
+  53166:{n:'ธรรศ ทองผาย',r:3,s:6,p:'เด็กชาย'},
+  53167:{n:'ธัณช์ ศักดิ์อาธรทรัพย์',r:3,s:7,p:'เด็กชาย'},
+  53168:{n:'นิติพัฒน์ ศรีระวีวงศา',r:3,s:8,p:'เด็กชาย'},
+  53169:{n:'นิธิศ ถาวร',r:3,s:9,p:'เด็กชาย'},
+  53170:{n:'ปพนธีร์ บูรณบุรีเดช',r:3,s:10,p:'เด็กชาย'},
+  53171:{n:'ปัณณ์ ชาญเฉลิมชัย',r:3,s:11,p:'เด็กชาย'},
+  53172:{n:'พชร โต๊ะวิเศษกุล',r:3,s:12,p:'เด็กชาย'},
+  53173:{n:'พัฒนวัชร์ รัศมีพงศ์',r:3,s:13,p:'เด็กชาย'},
+  53174:{n:'พัทธนันท์ เลิศกิจเจริญผล',r:3,s:14,p:'เด็กชาย'},
+  53175:{n:'พีรวิชญ์ กุลชุติสิน',r:3,s:15,p:'เด็กชาย'},
+  53176:{n:'ภคิน วาสนาส่งชูสกุล',r:3,s:16,p:'เด็กชาย'},
+  53177:{n:'ภณ ภัทรชัยพงศ์',r:3,s:17,p:'เด็กชาย'},
+  53178:{n:'ภัทรกร วิทยผโลทัย',r:3,s:18,p:'เด็กชาย'},
+  53179:{n:'ภามภาคิน ศรไชยธนะสุข',r:3,s:19,p:'เด็กชาย'},
+  53180:{n:'ภูปกรณ์ น้อยบัวงาม',r:3,s:20,p:'เด็กชาย'},
+  53181:{n:'ภูผา อ้นประเสริฐ',r:3,s:21,p:'เด็กชาย'},
+  53182:{n:'วริศ เกาะแก้ว',r:3,s:22,p:'เด็กชาย'},
+  53183:{n:'วรุตม์ ประเดิมดุษฎีพร',r:3,s:23,p:'เด็กชาย'},
+  53184:{n:'วีรวิทย์ พิสุทธินรเศรษฐ',r:3,s:24,p:'เด็กชาย'},
+  53185:{n:'ศุภกร จรรยารักษ์',r:3,s:25,p:'เด็กชาย'},
+  53186:{n:'ศุภกฤต รชตโยธิน',r:3,s:26,p:'เด็กชาย'},
+  53187:{n:'สิวริศร์ ตรังพาณิชย์',r:3,s:27,p:'เด็กชาย'},
+  53188:{n:'เสฏฐ์ อาริยา',r:3,s:28,p:'เด็กชาย'},
+  53189:{n:'อภิวิชญ์ ชูรัตน์',r:3,s:29,p:'เด็กชาย'},
+  53190:{n:'เอกกฤต ฐานทวีพร',r:3,s:30,p:'เด็กชาย'},
+  53191:{n:'กฤติเดช วีรชาติยานุกุล',r:4,s:1,p:'เด็กชาย'},
+  53193:{n:'กัณฑ์พสิษฐ์ โรจนพงษ์',r:4,s:2,p:'เด็กชาย'},
+  53194:{n:'กาณฑ์ ธาราสุข',r:4,s:3,p:'เด็กชาย'},
+  53195:{n:'จิตพัฒน์ พงศ์ศิลาทอง',r:4,s:4,p:'เด็กชาย'},
+  53196:{n:'ชนนน พุ่มดอกไม้',r:4,s:5,p:'เด็กชาย'},
+  53197:{n:'ชลธาร เพชรสิงห์',r:4,s:6,p:'เด็กชาย'},
+  53198:{n:'ชวนันท์ ดิษเจริญ',r:4,s:7,p:'เด็กชาย'},
+  53199:{n:'ชิษณุพงศ์ สุพัฒน์วัชรานนท์',r:4,s:8,p:'เด็กชาย'},
+  53200:{n:'ญาณวุฒิ บำรุงชีพ',r:4,s:9,p:'เด็กชาย'},
+  53201:{n:'ธนากร วรกลีบ',r:4,s:10,p:'เด็กชาย'},
+  53202:{n:'ธนาวิน ธรรมสุธน',r:4,s:11,p:'เด็กชาย'},
+  53203:{n:'ธัญฒ์ สุวรรณนาคะ',r:4,s:12,p:'เด็กชาย'},
+  53204:{n:'ธีร์ปกรณ์ รุ่งสว่าง',r:4,s:13,p:'เด็กชาย'},
+  53205:{n:'นภ โอเจริญ',r:4,s:14,p:'เด็กชาย'},
+  53206:{n:'นรกร มากทุ่งคา',r:4,s:15,p:'เด็กชาย'},
+  53207:{n:'ปิโย เหลืองโสภาพรรณ',r:4,s:16,p:'เด็กชาย'},
+  53208:{n:'ปุนยธร ชลวิริยะกุล',r:4,s:17,p:'เด็กชาย'},
+  53209:{n:'เปรมชล ไชยเม็ง',r:4,s:18,p:'เด็กชาย'},
+  53210:{n:'เพชรดนัย บุญไพศาลเสรี',r:4,s:19,p:'เด็กชาย'},
+  53211:{n:'มนปณต จงมีสุข',r:4,s:20,p:'เด็กชาย'},
+  53212:{n:'รฐนนท์ อิ่มสวาสดิ์',r:4,s:21,p:'เด็กชาย'},
+  53213:{n:'รัชพล ฤกษ์ปิยะทรัพย์',r:4,s:22,p:'เด็กชาย'},
+  53214:{n:'ศุภชัย พันธุ์รัศมีมั่น',r:4,s:23,p:'เด็กชาย'},
+  53215:{n:'สิรภพ เทียนปิ๋วโรจน์',r:4,s:24,p:'เด็กชาย'},
+  53216:{n:'สุกนต์ธี กาบกระโทก',r:4,s:25,p:'เด็กชาย'},
+  53217:{n:'อริยะ แดงเหมือน',r:4,s:26,p:'เด็กชาย'},
+  53218:{n:'อัยการ บุญเสริม',r:4,s:27,p:'เด็กชาย'},
+  53219:{n:'อิทธิบูรณ์ ไทยธีระเสถียร',r:4,s:28,p:'เด็กชาย'},
+  53220:{n:'เอื้ออังกูร เกษตรทวีทรัพย์',r:4,s:29,p:'เด็กชาย'},
+  53221:{n:'กรฤต ซื่อพร้อม',r:5,s:1,p:'เด็กชาย'},
+  53222:{n:'กันตพัฒน์ ฉัตรรัตนวุฒิ',r:5,s:2,p:'เด็กชาย'},
+  53223:{n:'จิรัฏฐ์ เถาว์จันทร์',r:5,s:3,p:'เด็กชาย'},
+  53224:{n:'จิรัฏฐ์ วิมลรัตน์',r:5,s:4,p:'เด็กชาย'},
+  53225:{n:'ชานนท์ ขอบรูป',r:5,s:5,p:'เด็กชาย'},
+  53226:{n:'ณฐกฤต สาทพันธ์',r:5,s:6,p:'เด็กชาย'},
+  53227:{n:'ณัฐดนัย ดุริยะภัสสร',r:5,s:7,p:'เด็กชาย'},
+  53228:{n:'ณัฐพัชร์ รุจินพพร',r:5,s:8,p:'เด็กชาย'},
+  53229:{n:'ณัฐพัฒน์ ถนอมสัตย์',r:4,s:30,p:'เด็กชาย'},
+  53230:{n:'ดนัยวัฒน์ แซ่โง้ว',r:5,s:9,p:'เด็กชาย'},
+  53231:{n:'ตรัย เตมีย์',r:5,s:10,p:'เด็กชาย'},
+  53232:{n:'ธนบดี ตั้วมาก',r:5,s:11,p:'เด็กชาย'},
+  53233:{n:'ธนาธิป ศรีวงศ์จรรยา',r:5,s:12,p:'เด็กชาย'},
+  53234:{n:'ธัญพิสิษฐ์ เสียดสูงเนิน',r:5,s:13,p:'เด็กชาย'},
+  53235:{n:'ธีธัช ศรีจำปา',r:5,s:14,p:'เด็กชาย'},
+  53236:{n:'นนธวัช ผาสุข',r:5,s:15,p:'เด็กชาย'},
+  53237:{n:'ปริญ ธีรนาทธนบดี',r:5,s:16,p:'เด็กชาย'},
+  53238:{n:'ปาณัสม์ รัฐนันทมงคล',r:5,s:17,p:'เด็กชาย'},
+  53239:{n:'พสิษฐ์ แตงอ่อน',r:5,s:18,p:'เด็กชาย'},
+  53240:{n:'พัชรวิศว์ วรกุลพาณิชย์',r:5,s:19,p:'เด็กชาย'},
+  53241:{n:'พิศิษฏ์ เฟื่องสังข์',r:5,s:20,p:'เด็กชาย'},
+  53242:{n:'พีรภาส พลเหลา',r:5,s:21,p:'เด็กชาย'},
+  53243:{n:'พีรวิชญ์ วงษ์จักร์',r:5,s:22,p:'เด็กชาย'},
+  53244:{n:'พีรวิชญ์ สิทธิเมธารักษ์',r:5,s:23,p:'เด็กชาย'},
+  53245:{n:'ภวิศ ฤกษ์เกรียงไกร',r:5,s:24,p:'เด็กชาย'},
+  53246:{n:'ภัทรกร ศิริสวย',r:5,s:25,p:'เด็กชาย'},
+  53247:{n:'ภาคิน ภักดีศรีสุวรรณ',r:5,s:26,p:'เด็กชาย'},
+  53248:{n:'ภานุพันธ์ เวศรานุรักษ์',r:5,s:27,p:'เด็กชาย'},
+  53249:{n:'รชต มูลธิจันทร์',r:5,s:28,p:'เด็กชาย'},
+  53250:{n:'รชต ลี้ละไกรวรรณ',r:5,s:29,p:'เด็กชาย'},
+  53251:{n:'รชต สมศักดิ์ตระกูล',r:5,s:30,p:'เด็กชาย'},
+  53252:{n:'รัฐพชรพล ศิริธนัชยศกร',r:5,s:31,p:'เด็กชาย'},
+  53253:{n:'วงศกร ฉันทพรเกษมจิต',r:5,s:32,p:'เด็กชาย'},
+  53254:{n:'วสุธา คุณากรธำรง',r:5,s:33,p:'เด็กชาย'},
+  53255:{n:'ศิรวิชญ์ ยิ่งยง',r:5,s:34,p:'เด็กชาย'},
+  53256:{n:'สิรดนัย จิตรตรีนิตย์',r:5,s:35,p:'เด็กชาย'},
+  53257:{n:'สุรีย์ลักษณ์ คูเจริญ',r:5,s:36,p:'เด็กชาย'},
+  53259:{n:'อชิรวิชย์ เลิศรัตนจินดา',r:5,s:37,p:'เด็กชาย'},
+  53260:{n:'อาชาไนย นามวงษ์',r:5,s:38,p:'เด็กชาย'},
+  53261:{n:'กมนทัต บุตรโสภา',r:6,s:1,p:'เด็กชาย'},
+  53262:{n:'กฤตชัย กุศลวงษ์',r:6,s:2,p:'เด็กชาย'},
+  53263:{n:'กฤตภาส ประเทืองผล',r:6,s:3,p:'เด็กชาย'},
+  53264:{n:'กิตติภัทร เจริญชนม์',r:6,s:4,p:'เด็กชาย'},
+  53265:{n:'คุปต์ธนัฐ คุ้มนุ่น',r:6,s:5,p:'เด็กชาย'},
+  53266:{n:'ฆนณัช จีนอนงค์',r:6,s:6,p:'เด็กชาย'},
+  53267:{n:'จิรทีปต์ ตากลม',r:6,s:7,p:'เด็กชาย'},
+  53268:{n:'ชนาเมธ พวงเพ็ชร',r:6,s:8,p:'เด็กชาย'},
+  53269:{n:'ณธกร มุหมีน',r:6,s:9,p:'เด็กชาย'},
+  53270:{n:'ณรัณวัตน์ สุนทรเสถียรกุล',r:6,s:10,p:'เด็กชาย'},
+  53271:{n:'ณัฐกรณ์ โตแตง',r:6,s:11,p:'เด็กชาย'},
+  53272:{n:'ธกร อนุชิตนานนท์',r:6,s:12,p:'เด็กชาย'},
+  53273:{n:'ธนกฤต สวัสดีมงคล',r:6,s:13,p:'เด็กชาย'},
+  53274:{n:'ธนกฤต แสงสว่าง',r:6,s:14,p:'เด็กชาย'},
+  53275:{n:'ธีรเวคินทร์ สีนาพันธ์',r:6,s:15,p:'เด็กชาย'},
+  53276:{n:'นนท์ปวิธ เกตุแก้ว',r:6,s:16,p:'เด็กชาย'},
+  53277:{n:'ปภัชเดช รักสัตย์',r:6,s:17,p:'เด็กชาย'},
+  53278:{n:'ปุญญพัฒน์ คร้ามไพบูลย์',r:6,s:18,p:'เด็กชาย'},
+  53279:{n:'พัชรพล สุขรักษา',r:6,s:19,p:'เด็กชาย'},
+  53280:{n:'พีรวิชช์ อินทะนีย์',r:6,s:20,p:'เด็กชาย'},
+  53281:{n:'ภัทรเศรษฐ์ ลิขิตวาศ',r:6,s:21,p:'เด็กชาย'},
+  53282:{n:'ภิญญาพัชญ์ รักซื่อ',r:6,s:22,p:'เด็กชาย'},
+  53283:{n:'ภูปกรณ์ ถุงน้ำคำ',r:6,s:23,p:'เด็กชาย'},
+  53284:{n:'ภูวิศ วรวงศ์',r:6,s:24,p:'เด็กชาย'},
+  53285:{n:'รัชชานนท์ ตุ้มปี่สุวรรณ',r:6,s:25,p:'เด็กชาย'},
+  53286:{n:'กรณ์พงศ์ สันติรักษ์โยธิน',r:6,s:26,p:'เด็กชาย'},
+  53287:{n:'ฤทธิพร บุรุษเลี่ยม',r:6,s:27,p:'เด็กชาย'},
+  53289:{n:'ศดิศ ปริญการ',r:6,s:28,p:'เด็กชาย'},
+  53290:{n:'ศุภวิชญ์ ศรีประสิทธิ์',r:6,s:29,p:'เด็กชาย'},
+  53291:{n:'ศุภากร สินทรัพย์',r:6,s:30,p:'เด็กชาย'},
+  53292:{n:'สินธร ชีวะธรรมานนท์',r:6,s:31,p:'เด็กชาย'},
+  53293:{n:'อชิรวัชญ์ ชื่นอยู่',r:6,s:32,p:'เด็กชาย'},
+  53295:{n:'อนาวิน สนตะคุ',r:6,s:33,p:'เด็กชาย'},
+  53296:{n:'อภิวัชร กุณะ',r:6,s:34,p:'เด็กชาย'},
+  53297:{n:'อริย บุญคง',r:6,s:35,p:'เด็กชาย'},
+  53298:{n:'อัครชัย ธาดานุกูลวัฒนา',r:6,s:36,p:'เด็กชาย'},
+  53299:{n:'อัครวินท์ ศรีสูงเนิน',r:6,s:37,p:'เด็กชาย'},
+  53300:{n:'เอลียาห์ พุ่มสวัสดิ์',r:6,s:38,p:'เด็กชาย'},
+  53301:{n:'คุณาสิน ทรัพย์แสนมา',r:7,s:1,p:'เด็กชาย'},
+  53302:{n:'ชนวีร์ เอี่ยมปริก',r:7,s:2,p:'เด็กชาย'},
+  53303:{n:'ญาณวุฒิ อดุลย์เดช',r:7,s:3,p:'เด็กชาย'},
+  53304:{n:'ฐาพล ทัพซ้าย',r:7,s:4,p:'เด็กชาย'},
+  53305:{n:'ณภัทร แสงนาค',r:7,s:5,p:'เด็กชาย'},
+  53306:{n:'ณัฏฐ์ธนัน ปัญสุวรรณวงศ์',r:7,s:6,p:'เด็กชาย'},
+  53307:{n:'ณัฏฐรกรณ์ เสฏฐิประพา',r:7,s:7,p:'เด็กชาย'},
+  53308:{n:'เดชาวัจน์ กิจหิรัญไชยกุล',r:7,s:8,p:'เด็กชาย'},
+  53309:{n:'ทิวกร สิทธิโชค',r:7,s:9,p:'เด็กชาย'},
+  53310:{n:'ธนชานนท์ คำภิรมย์',r:7,s:10,p:'เด็กชาย'},
+  53311:{n:'ธนเดช แซ่ชิ่น',r:7,s:11,p:'เด็กชาย'},
+  53312:{n:'ธนพัชร์ ก่อเกียรติธัญกร',r:7,s:12,p:'เด็กชาย'},
+  53313:{n:'ธีรธรรม์ ศิริศักดิ์สมบูรณ์',r:7,s:13,p:'เด็กชาย'},
+  53314:{n:'ธีรภัทร ราชแก้ว',r:7,s:14,p:'เด็กชาย'},
+  53315:{n:'ธีรากรณ์ ถังเจริญโรจน์',r:7,s:15,p:'เด็กชาย'},
+  53316:{n:'นาวา มีศิริ',r:7,s:16,p:'เด็กชาย'},
+  53317:{n:'ปณะวัจน์ ยงค์เดชเชาว์สกุล',r:7,s:17,p:'เด็กชาย'},
+  53318:{n:'ปภังกร บางยิ้ม',r:7,s:18,p:'เด็กชาย'},
+  53319:{n:'ปวิธ สุขพันธุ์ถาวร',r:7,s:19,p:'เด็กชาย'},
+  53320:{n:'ปัณณวิชย์ วิริยะเมธานนท์',r:7,s:20,p:'เด็กชาย'},
+  53321:{n:'ปารินทร์ หยกอุบล',r:7,s:21,p:'เด็กชาย'},
+  53322:{n:'ภาสกร ปรือปรัง',r:7,s:22,p:'เด็กชาย'},
+  53323:{n:'ภูริปพัส พันศรี',r:7,s:23,p:'เด็กชาย'},
+  53324:{n:'มังกร มาตรงามเมือง',r:7,s:24,p:'เด็กชาย'},
+  53325:{n:'มังกรก้าว อัตตะไพบูลย์',r:7,s:25,p:'เด็กชาย'},
+  53326:{n:'รชวิชญ์ วงศ์จิตราทร',r:7,s:26,p:'เด็กชาย'},
+  53327:{n:'รณพีร์ ชารีรักษ์',r:7,s:27,p:'เด็กชาย'},
+  53328:{n:'รพีพงศ์ พรพิชญานันท์',r:7,s:28,p:'เด็กชาย'},
+  53329:{n:'แลนนาร์ด ซื่อ เลอร์',r:7,s:29,p:'เด็กชาย'},
+  53330:{n:'วัชรนนท์ โตอดิเทพ',r:7,s:30,p:'เด็กชาย'},
+  53331:{n:'วัชรพล สายสะเกษ',r:7,s:31,p:'เด็กชาย'},
+  53332:{n:'ศิรณัฏฐ ไพรอนันต์',r:7,s:32,p:'เด็กชาย'},
+  53333:{n:'ศิรวิชญ์ วิเศษ',r:7,s:33,p:'เด็กชาย'},
+  53334:{n:'ศิริวัฒนา นามมา',r:7,s:34,p:'เด็กชาย'},
+  53335:{n:'ศุพศิน พรมวิชัย',r:7,s:35,p:'เด็กชาย'},
+  53336:{n:'สุประวีณ์ สุวรรณฉวี',r:7,s:36,p:'เด็กชาย'},
+  53337:{n:'สุวพิชญ์ รักษ์ธนอนันต์',r:7,s:37,p:'เด็กชาย'},
+  53338:{n:'หลักฟ้า อ้นประเสริฐ',r:7,s:38,p:'เด็กชาย'},
+  53339:{n:'อภินันธ์ เดชาโชติคุณ',r:7,s:39,p:'เด็กชาย'},
+  53340:{n:'อิทธิพัทธ์ สุ่มสม',r:7,s:40,p:'เด็กชาย'},
+  53341:{n:'กฤชนันต์ ตันติตยาพงษ์',r:8,s:1,p:'เด็กชาย'},
+  53342:{n:'กฤตภาส ไพบูลย์',r:8,s:2,p:'เด็กชาย'},
+  53343:{n:'กฤติธี แสนนาม',r:8,s:3,p:'เด็กชาย'},
+  53344:{n:'ก้องภพ บำรุงตน',r:8,s:4,p:'เด็กชาย'},
+  53345:{n:'ครวัฐ จรูญจิรเสถียร',r:8,s:5,p:'เด็กชาย'},
+  53346:{n:'ชนทัช ลีลาวัตร',r:8,s:6,p:'เด็กชาย'},
+  53347:{n:'ชยพล คำหมอน',r:8,s:7,p:'เด็กชาย'},
+  53348:{n:'ณัฐชัย ห้องแซง',r:8,s:8,p:'เด็กชาย'},
+  53349:{n:'ณัฐพงค์ ชมภู',r:8,s:9,p:'เด็กชาย'},
+  53350:{n:'ตฤณ ภาดา',r:8,s:10,p:'เด็กชาย'},
+  53351:{n:'ธนกฤต จันต๊ะบุญ',r:8,s:11,p:'เด็กชาย'},
+  53352:{n:'ธนภัทร เรณูขจร',r:8,s:12,p:'เด็กชาย'},
+  53353:{n:'ธรรมสรณ์ ทองโพธิ์ศรี',r:8,s:13,p:'เด็กชาย'},
+  53354:{n:'ธฤทธ์พงศ์ บุญเกตุ',r:8,s:14,p:'เด็กชาย'},
+  53355:{n:'ธัชกร พิรารักษ์',r:8,s:15,p:'เด็กชาย'},
+  53356:{n:'ธารา วงค์ถนอม',r:8,s:16,p:'เด็กชาย'},
+  53357:{n:'ธีรวีร์ เถาวัลณีย์',r:8,s:17,p:'เด็กชาย'},
+  53358:{n:'นนท์ณภัทท์ หวัดสนิท',r:8,s:18,p:'เด็กชาย'},
+  53359:{n:'ปรัชญ์ สัตยวงศ์ทิพย์',r:8,s:19,p:'เด็กชาย'},
+  53360:{n:'ปรานต์ เปรมปรี',r:8,s:20,p:'เด็กชาย'},
+  53361:{n:'ปองคุน โปร่งนาม',r:8,s:21,p:'เด็กชาย'},
+  53362:{n:'ปัณณ์ณภณ ศรีพนมวัลย์',r:8,s:22,p:'เด็กชาย'},
+  53363:{n:'พงศ์วชิระ ปรีชากิจไชยกุล',r:8,s:23,p:'เด็กชาย'},
+  53364:{n:'พชรวัฒน์ ภูมิสวัสดิ์',r:8,s:24,p:'เด็กชาย'},
+  53365:{n:'พอเพียง กีรติเธียรเลิศ',r:8,s:25,p:'เด็กชาย'},
+  53366:{n:'พีรพัฒน์ หงษ์ทอง',r:8,s:26,p:'เด็กชาย'},
+  53367:{n:'ภูริทัต ผิวงาม',r:8,s:27,p:'เด็กชาย'},
+  53368:{n:'มงคล แสนสาร',r:8,s:28,p:'เด็กชาย'},
+  53369:{n:'มนูญศักดิ์ รัตนศรีสอางค์',r:8,s:29,p:'เด็กชาย'},
+  53370:{n:'วริษฐ์ ดีมาก',r:8,s:30,p:'เด็กชาย'},
+  53371:{n:'วัชรากร สุภาผล',r:8,s:31,p:'เด็กชาย'},
+  53372:{n:'วิสุทธิ์ ธนาศิริกุลธรณ์',r:8,s:32,p:'เด็กชาย'},
+  53373:{n:'ศิวะกรณ์ วุฒิรัตน์',r:8,s:33,p:'เด็กชาย'},
+  53374:{n:'สรวิชญ์ วัฒนไพโรจน์รัตน์',r:8,s:34,p:'เด็กชาย'},
+  53375:{n:'สิงหพัฒน์ ลิขิตอุดมทรัพย์',r:8,s:35,p:'เด็กชาย'},
+  53376:{n:'สุรดิษ วิวัฒนวานิช',r:8,s:36,p:'เด็กชาย'},
+  53377:{n:'อชิรญาณ์กรณ์ ศรประสิทธิ์',r:8,s:37,p:'เด็กชาย'},
+  53378:{n:'อภิวัชร์ สวนแก้ว',r:8,s:38,p:'เด็กชาย'},
+  53379:{n:'อัศวา สุขสวัสดิ์เสรีกุล',r:8,s:39,p:'เด็กชาย'},
+  53380:{n:'อิสสระ เตชะมา',r:8,s:40,p:'เด็กชาย'},
+  53381:{n:'กชนันท์ มิ่งนิคม',r:6,s:39,p:'เด็กชาย'},
+  53382:{n:'กรวีร์ สุวรรณศิริ',r:9,s:1,p:'เด็กชาย'},
+  53383:{n:'กฤดิทัต จันทร์นิ่ม',r:9,s:2,p:'เด็กชาย'},
+  53384:{n:'กันติพัส บุญส่งสวัสดิ์',r:9,s:3,p:'เด็กชาย'},
+  53385:{n:'คีตา เนื่องจำนงค์',r:9,s:4,p:'เด็กชาย'},
+  53386:{n:'จิรพัฒน์ บรรจงปัญญากุล',r:9,s:5,p:'เด็กชาย'},
+  53387:{n:'ชวกร ไกรกาญจนวัฒน์',r:9,s:6,p:'เด็กชาย'},
+  53388:{n:'ชวกร พลายพิชิต',r:9,s:7,p:'เด็กชาย'},
+  53389:{n:'ชิษณุชา สกุลทรงเดช',r:9,s:8,p:'เด็กชาย'},
+  53390:{n:'ชิษณุพงษ์ สุขเกษม',r:9,s:9,p:'เด็กชาย'},
+  53391:{n:'ชิษณุพงษ์ อุตตะระนาค',r:9,s:10,p:'เด็กชาย'},
+  53392:{n:'ณัฐวุฒิ วาสนาเสถียร',r:9,s:11,p:'เด็กชาย'},
+  53393:{n:'ธนณัฏฐ์ สิทธิสิริกฤษ',r:9,s:12,p:'เด็กชาย'},
+  53394:{n:'เนมิราช จริยธรรมานุกูล',r:9,s:13,p:'เด็กชาย'},
+  53395:{n:'บุญวรุตม์ จันทร์เชื้อ',r:9,s:14,p:'เด็กชาย'},
+  53396:{n:'ปัฐพงศ์ วิรัชนีภรณ์',r:9,s:15,p:'เด็กชาย'},
+  53397:{n:'ปัณณภัส โพธะเลศ',r:9,s:16,p:'เด็กชาย'},
+  53399:{n:'ปุญญพัฒน์ แก้วงาม',r:9,s:17,p:'เด็กชาย'},
+  53400:{n:'พงศธร เศรษฐาพงศ์',r:9,s:18,p:'เด็กชาย'},
+  53401:{n:'พชรพล สุขพันธุ์ถาวร',r:9,s:19,p:'เด็กชาย'},
+  53402:{n:'ภูดิท พงษา',r:9,s:20,p:'เด็กชาย'},
+  53403:{n:'ภูรพี พูลสวัสดิ์',r:9,s:21,p:'เด็กชาย'},
+  53404:{n:'ภูริชวิศิษฐ์ ไชยเวศ',r:9,s:22,p:'เด็กชาย'},
+  53405:{n:'ภูริณัฐ ฮึกหาญตระกูล',r:9,s:23,p:'เด็กชาย'},
+  53406:{n:'ภูรินท์ สุรภาพเกรียงไกร',r:9,s:24,p:'เด็กชาย'},
+  53407:{n:'มหาสมุทร สิทธิโชค',r:9,s:25,p:'เด็กชาย'},
+  53408:{n:'รัฐพันธ์ ปานทอง',r:9,s:26,p:'เด็กชาย'},
+  53409:{n:'รัตนาธิเบศร์ แจ้งสุข',r:9,s:27,p:'เด็กชาย'},
+  53410:{n:'วรพล ทองศรีอ้น',r:9,s:28,p:'เด็กชาย'},
+  53411:{n:'ศิรสิทธิ์ จดแตง',r:9,s:29,p:'เด็กชาย'},
+  53412:{n:'ศุภวิชญ์ ทองเจือ',r:9,s:30,p:'เด็กชาย'},
+  53413:{n:'ศุภวิชญ์ อิฐงาม',r:9,s:31,p:'เด็กชาย'},
+  53414:{n:'สุวพิชญ์ สละรักษ์',r:9,s:32,p:'เด็กชาย'},
+  53415:{n:'อชิรวิชญ์ เทศประสงค์',r:9,s:33,p:'เด็กชาย'},
+  53416:{n:'อธิปไตย ทองระอา',r:9,s:34,p:'เด็กชาย'},
+  53417:{n:'อภินันท์ บำรุงจิตต์',r:9,s:35,p:'เด็กชาย'},
+  53418:{n:'อรรถสิทธิ์ จันทร',r:9,s:36,p:'เด็กชาย'},
+  53419:{n:'อัษศดิณย์ กลันทกสุวัณณ',r:5,s:39,p:'เด็กชาย'},
+  53420:{n:'เอกบัณฑิตย์ โยธาคง',r:9,s:37,p:'เด็กชาย'},
+  53421:{n:'กริชกวินทร์ พันธ์ปัญญากรกุล',r:10,s:1,p:'เด็กชาย'},
+  53422:{n:'กฤชณัฎฐ์ ปิญชาน์อนันต์',r:10,s:2,p:'เด็กชาย'},
+  53423:{n:'กฤติน ดำเนินสวัสดิ์',r:10,s:3,p:'เด็กชาย'},
+  53424:{n:'กิตติภพ ทวีทรัพย์ล้ำเลิศ',r:10,s:4,p:'เด็กชาย'},
+  53425:{n:'จิตรภณ กิติคุณ',r:10,s:5,p:'เด็กชาย'},
+  53426:{n:'จิรายุ อ่ำเอกงาม',r:10,s:6,p:'เด็กชาย'},
+  53427:{n:'ชวรัตน์ ดิษเจริญ',r:10,s:7,p:'เด็กชาย'},
+  53428:{n:'โชติพงษ์ บุญธกานนท์',r:10,s:8,p:'เด็กชาย'},
+  53429:{n:'ณณณ กฤตไกวัล',r:10,s:9,p:'เด็กชาย'},
+  53430:{n:'ณปกรณ์ นิธิโรจน์ปัญญา',r:10,s:10,p:'เด็กชาย'},
+  53431:{n:'ณเสฏฐ์ ติวากุลพิสิทธิ์',r:10,s:11,p:'เด็กชาย'},
+  53432:{n:'ณัฐภัทร นุ่มศรี',r:10,s:12,p:'เด็กชาย'},
+  53433:{n:'ณัฐวัฒน์ เตชะพิทักษ์ธรรม',r:10,s:13,p:'เด็กชาย'},
+  53434:{n:'ณัฐศิวัช ยงค์พะเนาว์',r:10,s:14,p:'เด็กชาย'},
+  53435:{n:'เตชินท์ โพธิ์ศรี',r:10,s:15,p:'เด็กชาย'},
+  53436:{n:'ธนิน จุติวิภาวีกุล',r:10,s:16,p:'เด็กชาย'},
+  53437:{n:'ธนิษฐ์ นรินทร์ชาติ',r:10,s:17,p:'เด็กชาย'},
+  53438:{n:'ธันยธรณ์ กิติสารวัณโณ',r:10,s:18,p:'เด็กชาย'},
+  53439:{n:'ธีธัช รุ่งเรือง',r:10,s:19,p:'เด็กชาย'},
+  53440:{n:'ปลวัชร พ่อสาร',r:10,s:20,p:'เด็กชาย'},
+  53441:{n:'ปัณณทัต มั่งคั่ง',r:10,s:21,p:'เด็กชาย'},
+  53442:{n:'ปัณณวัชร์ จรูญศรุติโรจน์',r:10,s:22,p:'เด็กชาย'},
+  53443:{n:'พิชญนันท์ วันประดุง',r:10,s:23,p:'เด็กชาย'},
+  53444:{n:'พิรชัช เจริญสุข',r:10,s:24,p:'เด็กชาย'},
+  53445:{n:'พิษณุวัชร์ สาลีพงษ์',r:10,s:25,p:'เด็กชาย'},
+  53446:{n:'พีรดล สิมาชัย',r:10,s:26,p:'เด็กชาย'},
+  53447:{n:'ภีมภัทร พิทักษ์อมรพันธ์',r:10,s:27,p:'เด็กชาย'},
+  53448:{n:'ภูธเนศ พันเดช',r:10,s:28,p:'เด็กชาย'},
+  53449:{n:'ภูมภัชร พิทักษ์อมรพันธ์',r:10,s:29,p:'เด็กชาย'},
+  53450:{n:'เมธัส จันทร์โต',r:10,s:30,p:'เด็กชาย'},
+  53451:{n:'รชพัส เจริญศรี',r:10,s:31,p:'เด็กชาย'},
+  53452:{n:'รณกร แสงบัวท้าว',r:10,s:32,p:'เด็กชาย'},
+  53453:{n:'รุจณฐวีร์ พัฒนสิงห์',r:10,s:33,p:'เด็กชาย'},
+  53454:{n:'วัชธภนน์ สงวนทรัพย์',r:10,s:34,p:'เด็กชาย'},
+  53455:{n:'วีรพล ยางงาม',r:10,s:35,p:'เด็กชาย'},
+  53456:{n:'ศรัณย์พงศ์ พุทธภูมิ',r:10,s:36,p:'เด็กชาย'},
+  53457:{n:'ศุภกฤต เลิศฤทธิ์ศิริกุล',r:10,s:37,p:'เด็กชาย'},
+  53458:{n:'ศุภวิชญ์ สิริไพบูลย์วงษ์',r:10,s:38,p:'เด็กชาย'},
+  53459:{n:'เศรษฐวิชญ์ เอ็งพัวศรี',r:10,s:39,p:'เด็กชาย'},
+  53460:{n:'อวุฒินันท์ นิลสมบรูณ์',r:10,s:40,p:'เด็กชาย'},
+  53461:{n:'กฤชปภพ ศิริรัตน์',r:11,s:1,p:'เด็กชาย'},
+  53462:{n:'กฤตย์อังกูร กิ่งแก้ว',r:11,s:2,p:'เด็กชาย'},
+  53463:{n:'กันต์ทร โคติวงศ์',r:11,s:3,p:'เด็กชาย'},
+  53464:{n:'จตุรภัทร สุรดิษฐกุล',r:11,s:4,p:'เด็กชาย'},
+  53465:{n:'จิรภัทร บุญฤทธิ์',r:11,s:5,p:'เด็กชาย'},
+  53466:{n:'ชนันธร คำทอง',r:11,s:6,p:'เด็กชาย'},
+  53467:{n:'ชนันธร ศิริแสง',r:11,s:7,p:'เด็กชาย'},
+  53468:{n:'ชวินธร วงศ์จำรัส',r:11,s:8,p:'เด็กชาย'},
+  53469:{n:'ฐานกูล เรืองธนาภัทร์',r:11,s:9,p:'เด็กชาย'},
+  53470:{n:'ฑีรกร คำวงค์',r:11,s:10,p:'เด็กชาย'},
+  53471:{n:'ณพล อาคมวัฒนะ',r:11,s:11,p:'เด็กชาย'},
+  53472:{n:'ณภัค ภักดี',r:11,s:12,p:'เด็กชาย'},
+  53473:{n:'ณัฏฐกิตติ์ รักกะสิวิทย์',r:11,s:13,p:'เด็กชาย'},
+  53474:{n:'นภัทร เปรมอยู่',r:11,s:14,p:'เด็กชาย'},
+  53475:{n:'ธนภัทร วชิรสกุลชัย',r:11,s:15,p:'เด็กชาย'},
+  53476:{n:'ธนวัฒน์ สมัย',r:11,s:16,p:'เด็กชาย'},
+  53477:{n:'นิตชคุณ คำพาลี',r:11,s:17,p:'เด็กชาย'},
+  53478:{n:'นิติธร แก้วนิล',r:11,s:18,p:'เด็กชาย'},
+  53479:{n:'นิติธร สุนทรตรึก',r:11,s:19,p:'เด็กชาย'},
+  53480:{n:'ปองธรรม คชวัตร์',r:11,s:20,p:'เด็กชาย'},
+  53481:{n:'ปัณณวิชญ์ อินทอง',r:11,s:21,p:'เด็กชาย'},
+  53482:{n:'ภาธรธฤต พิมจันทร์',r:11,s:22,p:'เด็กชาย'},
+  53483:{n:'ยศภัทร เติมใจวิวัฒน์',r:11,s:23,p:'เด็กชาย'},
+  53484:{n:'รพีพล นันทพานิช',r:11,s:24,p:'เด็กชาย'},
+  53485:{n:'รัชชานนท์ โยโล',r:11,s:25,p:'เด็กชาย'},
+  53486:{n:'วรชัย ดีอาจ',r:11,s:26,p:'เด็กชาย'},
+  53487:{n:'วรธนธรณ์ เชื้อชะเอม',r:11,s:27,p:'เด็กชาย'},
+  53488:{n:'วัชรพงษ์ ศิริกานต์นนท์',r:11,s:28,p:'เด็กชาย'},
+  53489:{n:'วิธวินท์ อินทร์ลี',r:11,s:29,p:'เด็กชาย'},
+  53490:{n:'ศิรเดช กรกชมาศ',r:11,s:30,p:'เด็กชาย'},
+  53491:{n:'ศิรเมศร์ เบญจเรืองโรจน์',r:11,s:31,p:'เด็กชาย'},
+  53492:{n:'เศรษฐพงศ์ อนันต์',r:11,s:32,p:'เด็กชาย'},
+  53493:{n:'สิริวัฒน์ คงเสรี',r:11,s:33,p:'เด็กชาย'},
+  53494:{n:'สุกฤษ ปิระนันท์',r:11,s:34,p:'เด็กชาย'},
+  53495:{n:'สุพสิษฐ์ กิตติคุณ',r:11,s:35,p:'เด็กชาย'},
+  53496:{n:'หัสดล เดือนเด่น',r:11,s:36,p:'เด็กชาย'},
+  53497:{n:'อธิษฐ์ คำเเหง',r:11,s:37,p:'เด็กชาย'},
+  53498:{n:'อัครนันท์ อัครไชยพงศ์',r:11,s:38,p:'เด็กชาย'},
+  53499:{n:'อาทิวราห์ แก้วเมฆ',r:11,s:39,p:'เด็กชาย'},
+  53500:{n:'เอกมณ จิตต์สม',r:5,s:40,p:'เด็กชาย'},
+  53501:{n:'กรภัทร เจริญมิ่งขวัญ',r:12,s:1,p:'เด็กชาย'},
+  53502:{n:'กอบธนัช ก้งซุย',r:12,s:2,p:'เด็กชาย'},
+  53503:{n:'เจริญโชค ปิยัง',r:12,s:3,p:'เด็กชาย'},
+  53504:{n:'ชนาธิป วิมลรัตน์',r:12,s:4,p:'เด็กชาย'},
+  53505:{n:'ชนุดม แก้วจินดา',r:12,s:5,p:'เด็กชาย'},
+  53506:{n:'ชิติสรรค์ คำหลวง',r:12,s:6,p:'เด็กชาย'},
+  53507:{n:'ฐิติภัทร เกียรติกิตตินันท์',r:12,s:7,p:'เด็กชาย'},
+  53508:{n:'กิตติเชษฐ์ ซื่อตรงธมนันท์',r:12,s:8,p:'เด็กชาย'},
+  53509:{n:'ณกร คุ้มทรัพย์',r:12,s:9,p:'เด็กชาย'},
+  53510:{n:'ณัฏฐนันท์ เผือกเอี่ยม',r:12,s:10,p:'เด็กชาย'},
+  53511:{n:'ณัฐดนัย จันทร์ส้ม',r:12,s:11,p:'เด็กชาย'},
+  53512:{n:'ณัฐเศรษฐ โกจันทึก',r:12,s:12,p:'เด็กชาย'},
+  53513:{n:'เตชินท์ ศิริกุลชา',r:12,s:13,p:'เด็กชาย'},
+  53514:{n:'ธนกฤต อ่ำสาริกา',r:12,s:14,p:'เด็กชาย'},
+  53515:{n:'ธนดล โสรักษา',r:12,s:15,p:'เด็กชาย'},
+  53516:{n:'ธนภัทร อยู่บุรี',r:12,s:16,p:'เด็กชาย'},
+  53517:{n:'ธนวัฒน์ ปาณะจรัสพงศ์',r:12,s:17,p:'เด็กชาย'},
+  53518:{n:'ธัณย์พศุตม์ รัตนกมลกุล',r:12,s:18,p:'เด็กชาย'},
+  53519:{n:'ธีรวัฒน์ อุมชัยชนะ',r:12,s:19,p:'เด็กชาย'},
+  53520:{n:'บูรพา ถาวร',r:12,s:20,p:'เด็กชาย'},
+  53521:{n:'ปัณณทัต ประเสริฐสิน',r:12,s:21,p:'เด็กชาย'},
+  53522:{n:'พงศ์พัฒน์ คำนึงธรรม',r:12,s:22,p:'เด็กชาย'},
+  53523:{n:'พรพิทักษ์ ไชยคำยวง',r:12,s:23,p:'เด็กชาย'},
+  53524:{n:'พรภวิษย์ ติยะทวีลาภยศ',r:12,s:24,p:'เด็กชาย'},
+  53525:{n:'พลภัทร จิตติวัฒนพงศ์',r:12,s:25,p:'เด็กชาย'},
+  53526:{n:'พสธร ทวิชาโรดม',r:12,s:26,p:'เด็กชาย'},
+  53527:{n:'พิตรพิบูล ศรีสุนันท์โชติ',r:12,s:27,p:'เด็กชาย'},
+  53528:{n:'พิธา อุดมรัตน์',r:12,s:28,p:'เด็กชาย'},
+  53529:{n:'ภคิน ใจใหญ่',r:12,s:29,p:'เด็กชาย'},
+  53530:{n:'รวินท์ ธิติอนันต์ปกรณ์',r:12,s:30,p:'เด็กชาย'},
+  53531:{n:'ฤชานนท์ กฤชมลายู',r:12,s:31,p:'เด็กชาย'},
+  53532:{n:'สยุมภู สินเนืองนอง',r:12,s:32,p:'เด็กชาย'},
+  53533:{n:'สรนภ รองศรีแย้ม',r:12,s:33,p:'เด็กชาย'},
+  53534:{n:'บรรณวัฒน์ เสริมสันติธรรม',r:12,s:34,p:'เด็กชาย'},
+  53535:{n:'สรวิชญ์ มูสิกะเจริญ',r:12,s:35,p:'เด็กชาย'},
+  53536:{n:'สิรวัจย์ สิรีปานเดย์',r:12,s:36,p:'เด็กชาย'},
+  53537:{n:'สุกฤต อู่ไทย',r:12,s:37,p:'เด็กชาย'},
+  53538:{n:'อภิลักษณ์ สิงห์ลอ',r:12,s:38,p:'เด็กชาย'},
+  53540:{n:'อิสริยะ ศิริเรืองวานิช',r:12,s:39,p:'เด็กชาย'},
+  53541:{n:'กฤตกนก แป้นชูผล',r:13,s:1,p:'เด็กชาย'},
+  53542:{n:'กฤตพร ชังเรือง',r:13,s:2,p:'เด็กชาย'},
+  53543:{n:'กฤตพล ขวัญสกุลวิวัฒน์',r:13,s:3,p:'เด็กชาย'},
+  53544:{n:'กันต์ธีภพ ปัญญารัตนะ',r:13,s:4,p:'เด็กชาย'},
+  53545:{n:'เกียรติคุณ เล็กรัตน์',r:13,s:5,p:'เด็กชาย'},
+  53546:{n:'ไกรวิชญ์ วงษ์ขาว',r:13,s:6,p:'เด็กชาย'},
+  53547:{n:'เขมทัต สอนพิมพ์',r:13,s:7,p:'เด็กชาย'},
+  53548:{n:'จิณณธรรม พูลเจริญ',r:13,s:8,p:'เด็กชาย'},
+  53549:{n:'ชญานนท์ หยั่งบุญ',r:13,s:9,p:'เด็กชาย'},
+  53550:{n:'ชนกันต์ ผลดี',r:13,s:10,p:'เด็กชาย'},
+  53551:{n:'ชนมภูมิ ปิติควร',r:13,s:11,p:'เด็กชาย'},
+  53552:{n:'ชลธี มาเวช',r:13,s:12,p:'เด็กชาย'},
+  53553:{n:'ชินชาติ บุญนุ่ม',r:13,s:13,p:'เด็กชาย'},
+  53554:{n:'ญาณพัตน ปานเพชร',r:13,s:14,p:'เด็กชาย'},
+  53555:{n:'ฑีฆายุ ทรงพร',r:13,s:15,p:'เด็กชาย'},
+  53556:{n:'ณัฐดนัย จันทร์เทพ',r:13,s:16,p:'เด็กชาย'},
+  53557:{n:'ณัฐภูมิ รังษีวงศ์',r:13,s:17,p:'เด็กชาย'},
+  53558:{n:'เดชาวิชญ์ วงศ์ผดุงธรรม',r:13,s:18,p:'เด็กชาย'},
+  53559:{n:'ธนกฤต บุญคล่องขยัน',r:13,s:19,p:'เด็กชาย'},
+  53560:{n:'ปกรณ์ ชาประเสริฐ',r:13,s:20,p:'เด็กชาย'},
+  53561:{n:'ปณพ กังญานนท์',r:13,s:21,p:'เด็กชาย'},
+  53562:{n:'ปัณวิทย์ ฝ่ายคำมี',r:13,s:22,p:'เด็กชาย'},
+  53563:{n:'พิชพลัฏฐ์ พิริยาพรรณ',r:13,s:23,p:'เด็กชาย'},
+  53564:{n:'ภัคพล โคตระภู',r:13,s:24,p:'เด็กชาย'},
+  53565:{n:'ภากร คลี่แก้ว',r:13,s:25,p:'เด็กชาย'},
+  53566:{n:'ภานุดล กฤษณานุวัตร',r:13,s:26,p:'เด็กชาย'},
+  53567:{n:'ภีมากร อิ่มอ่อง',r:13,s:27,p:'เด็กชาย'},
+  53568:{n:'ภูผา บรรจงลิขิตกุล',r:13,s:28,p:'เด็กชาย'},
+  53569:{n:'โภคินสิชฌ์ สังข์ทองเดชาภณ',r:13,s:29,p:'เด็กชาย'},
+  53570:{n:'มีรัก มีฤทธิ์',r:13,s:30,p:'เด็กชาย'},
+  53571:{n:'เมฆา ธนะวัฑฒโก',r:13,s:31,p:'เด็กชาย'},
+  53572:{n:'วรภพ เนาว์วัน',r:13,s:32,p:'เด็กชาย'},
+  53573:{n:'ศรัณพงศ์ พรหมโลก',r:13,s:33,p:'เด็กชาย'},
+  53574:{n:'ศรัณย์พงศ์ อุดมสวัสดิ์',r:13,s:34,p:'เด็กชาย'},
+  53575:{n:'ศิรภพ ศรีเขียวพงษ์',r:13,s:35,p:'เด็กชาย'},
+  53576:{n:'ศิวโชติ เรืองศักดิ์',r:13,s:36,p:'เด็กชาย'},
+  53577:{n:'ศุกลภัทร ปรีเปรม',r:13,s:37,p:'เด็กชาย'},
+  53578:{n:'เศรษฐ์ชวิศ บัวเขียว',r:13,s:38,p:'เด็กชาย'},
+  53579:{n:'สิทธา วุฒิสารวรากรณ์',r:13,s:39,p:'เด็กชาย'},
+  53580:{n:'อริย์ธัช คงชยาสุขวัฒน์',r:13,s:40,p:'เด็กชาย'},
+  53581:{n:'กฤตภาส เหล็กกล้า',r:14,s:1,p:'เด็กชาย'},
+  53582:{n:'กันตพิชญ์ ศรีสำราญรุ่งเรือง',r:14,s:2,p:'เด็กชาย'},
+  53583:{n:'คุณานนท์ มัยขุนทด',r:14,s:3,p:'เด็กชาย'},
+  53584:{n:'จักรกฤษณ์ ไพรอนันต์',r:14,s:4,p:'เด็กชาย'},
+  53585:{n:'จักรพันธ์ เพิ่มพูล',r:14,s:5,p:'เด็กชาย'},
+  53586:{n:'ชยานันต์ จิตราภิรมย์',r:14,s:6,p:'เด็กชาย'},
+  53587:{n:'ชัชพงศ์ พันธานนท์',r:9,s:38,p:'เด็กชาย'},
+  53588:{n:'ชุติพนธ์ ประวันนา',r:14,s:7,p:'เด็กชาย'},
+  53589:{n:'ฐากูร อุ่นสิงหา',r:14,s:8,p:'เด็กชาย'},
+  53590:{n:'ณัชณ์พัฒน์ ทองจันทร์',r:14,s:9,p:'เด็กชาย'},
+  53591:{n:'ณัฏฐพล แก้วคำ',r:14,s:10,p:'เด็กชาย'},
+  53592:{n:'ไตรสรณ์ สุกฤษฏิ์ฌาณภัช',r:14,s:11,p:'เด็กชาย'},
+  53593:{n:'ทินภัทร ลำดวน',r:14,s:12,p:'เด็กชาย'},
+  53594:{n:'ธนโชติ เลาเลิศ',r:14,s:13,p:'เด็กชาย'},
+  53595:{n:'ธนวัฒน์ ชมศาสตร์',r:14,s:14,p:'เด็กชาย'},
+  53596:{n:'ธรรม์ บุญเจริญ',r:14,s:15,p:'เด็กชาย'},
+  53597:{n:'ธีรเดช ช่วยงาน',r:14,s:16,p:'เด็กชาย'},
+  53598:{n:'นนท์ปวิธ ถวิลญาติทิพย์',r:14,s:17,p:'เด็กชาย'},
+  53599:{n:'นภสินธุ์ นิ่มนาง',r:14,s:18,p:'เด็กชาย'},
+  53600:{n:'นาคิน แนบสนิท',r:14,s:19,p:'เด็กชาย'},
+  53601:{n:'ปกรณ์ มาศศรี',r:14,s:20,p:'เด็กชาย'},
+  53602:{n:'ปัญญารัตน์ ทองบุญ',r:14,s:21,p:'เด็กชาย'},
+  53603:{n:'ปิ่นปินัทธ์ รองวัง',r:9,s:39,p:'เด็กชาย'},
+  53604:{n:'พันธุ์วรา เหล่าวราพันธุ์',r:14,s:22,p:'เด็กชาย'},
+  53605:{n:'พิชญ์ นานาศิลป์',r:14,s:23,p:'เด็กชาย'},
+  53606:{n:'พีรพัฒน์ ทองแพง',r:14,s:24,p:'เด็กชาย'},
+  53607:{n:'ภัทรโชติ อิ่มชม',r:14,s:25,p:'เด็กชาย'},
+  53608:{n:'ภูรินทร์ วิริยบัณฑร',r:14,s:26,p:'เด็กชาย'},
+  53609:{n:'ภูสิทธิ์ จีนธรรม',r:14,s:27,p:'เด็กชาย'},
+  53610:{n:'โรจน์ชวิณ ศรีสวัสดิ์',r:14,s:28,p:'เด็กชาย'},
+  53611:{n:'วงศ์ดรัณย์ ศิริกำธรกิจ',r:14,s:29,p:'เด็กชาย'},
+  53612:{n:'วัชราวิชญ์ อธิวัฒน์เนติกุล',r:14,s:30,p:'เด็กชาย'},
+  53613:{n:'ศิรภัทร รักทอง',r:14,s:31,p:'เด็กชาย'},
+  53614:{n:'ศิวกร บุญนก',r:14,s:32,p:'เด็กชาย'},
+  53615:{n:'ศุภกร ฟองลม',r:14,s:33,p:'เด็กชาย'},
+  53616:{n:'ศุภกฤต ศิริรักษ์',r:6,s:40,p:'เด็กชาย'},
+  53617:{n:'ศุภฤกษ์ ศรีใส',r:14,s:34,p:'เด็กชาย'},
+  53618:{n:'ศุภวิชญ์ โล้กรุด',r:14,s:35,p:'เด็กชาย'},
+  53619:{n:'สัณหณัฐ สรวัฒน์นุกูล',r:14,s:36,p:'เด็กชาย'},
+  53620:{n:'สารัช รัตนะพิบูลย์กุล',r:14,s:37,p:'เด็กชาย'},
+  53624:{n:'ธนพรรดิ มงคลจีรวัฒน์',r:11,s:40,p:'เด็กชาย'},
+  53702:{n:'ภวัฐศรัณ ทองดารา',r:14,s:38,p:'เด็กชาย'},
+  53704:{n:'นันทพัทธ์ ไชยศรีหา',r:14,s:39,p:'เด็กชาย'},
+  53834:{n:'ทรรชพล ดีอ่วม',r:14,s:40,p:'เด็กชาย'},
+  53865:{n:'ญาณวุฒิ ประมูลศรี',r:9,s:40,p:'เด็กชาย'},
+  53907:{n:'อัศวิน เทพพิทักษ์',r:12,s:40,p:'เด็กชาย'}
+};
+const ROOMS = {
+  3:[{id:'53161',n:'กิตติเดช พรมีไชย',s:1,p:'เด็กชาย'},{id:'53162',n:'คุณวรรธน์ ตั๊นสวัสดิ์',s:2,p:'เด็กชาย'},{id:'53163',n:'เจษฎ์กิตติ บุญประดับ',s:3,p:'เด็กชาย'},{id:'53164',n:'ณัฏฐกิตติ์ เทียมเจริญ',s:4,p:'เด็กชาย'},{id:'53165',n:'ธนัช ปัญญารัตนะ',s:5,p:'เด็กชาย'},{id:'53166',n:'ธรรศ ทองผาย',s:6,p:'เด็กชาย'},{id:'53167',n:'ธัณช์ ศักดิ์อาธรทรัพย์',s:7,p:'เด็กชาย'},{id:'53168',n:'นิติพัฒน์ ศรีระวีวงศา',s:8,p:'เด็กชาย'},{id:'53169',n:'นิธิศ ถาวร',s:9,p:'เด็กชาย'},{id:'53170',n:'ปพนธีร์ บูรณบุรีเดช',s:10,p:'เด็กชาย'},{id:'53171',n:'ปัณณ์ ชาญเฉลิมชัย',s:11,p:'เด็กชาย'},{id:'53172',n:'พชร โต๊ะวิเศษกุล',s:12,p:'เด็กชาย'},{id:'53173',n:'พัฒนวัชร์ รัศมีพงศ์',s:13,p:'เด็กชาย'},{id:'53174',n:'พัทธนันท์ เลิศกิจเจริญผล',s:14,p:'เด็กชาย'},{id:'53175',n:'พีรวิชญ์ กุลชุติสิน',s:15,p:'เด็กชาย'},{id:'53176',n:'ภคิน วาสนาส่งชูสกุล',s:16,p:'เด็กชาย'},{id:'53177',n:'ภณ ภัทรชัยพงศ์',s:17,p:'เด็กชาย'},{id:'53178',n:'ภัทรกร วิทยผโลทัย',s:18,p:'เด็กชาย'},{id:'53179',n:'ภามภาคิน ศรไชยธนะสุข',s:19,p:'เด็กชาย'},{id:'53180',n:'ภูปกรณ์ น้อยบัวงาม',s:20,p:'เด็กชาย'},{id:'53181',n:'ภูผา อ้นประเสริฐ',s:21,p:'เด็กชาย'},{id:'53182',n:'วริศ เกาะแก้ว',s:22,p:'เด็กชาย'},{id:'53183',n:'วรุตม์ ประเดิมดุษฎีพร',s:23,p:'เด็กชาย'},{id:'53184',n:'วีรวิทย์ พิสุทธินรเศรษฐ',s:24,p:'เด็กชาย'},{id:'53185',n:'ศุภกร จรรยารักษ์',s:25,p:'เด็กชาย'},{id:'53186',n:'ศุภกฤต รชตโยธิน',s:26,p:'เด็กชาย'},{id:'53187',n:'สิวริศร์ ตรังพาณิชย์',s:27,p:'เด็กชาย'},{id:'53188',n:'เสฏฐ์ อาริยา',s:28,p:'เด็กชาย'},{id:'53189',n:'อภิวิชญ์ ชูรัตน์',s:29,p:'เด็กชาย'},{id:'53190',n:'เอกกฤต ฐานทวีพร',s:30,p:'เด็กชาย'}],
+  4:[{id:'53191',n:'กฤติเดช วีรชาติยานุกุล',s:1,p:'เด็กชาย'},{id:'53193',n:'กัณฑ์พสิษฐ์ โรจนพงษ์',s:2,p:'เด็กชาย'},{id:'53194',n:'กาณฑ์ ธาราสุข',s:3,p:'เด็กชาย'},{id:'53195',n:'จิตพัฒน์ พงศ์ศิลาทอง',s:4,p:'เด็กชาย'},{id:'53196',n:'ชนนน พุ่มดอกไม้',s:5,p:'เด็กชาย'},{id:'53197',n:'ชลธาร เพชรสิงห์',s:6,p:'เด็กชาย'},{id:'53198',n:'ชวนันท์ ดิษเจริญ',s:7,p:'เด็กชาย'},{id:'53199',n:'ชิษณุพงศ์ สุพัฒน์วัชรานนท์',s:8,p:'เด็กชาย'},{id:'53200',n:'ญาณวุฒิ บำรุงชีพ',s:9,p:'เด็กชาย'},{id:'53201',n:'ธนากร วรกลีบ',s:10,p:'เด็กชาย'},{id:'53202',n:'ธนาวิน ธรรมสุธน',s:11,p:'เด็กชาย'},{id:'53203',n:'ธัญฒ์ สุวรรณนาคะ',s:12,p:'เด็กชาย'},{id:'53204',n:'ธีร์ปกรณ์ รุ่งสว่าง',s:13,p:'เด็กชาย'},{id:'53205',n:'นภ โอเจริญ',s:14,p:'เด็กชาย'},{id:'53206',n:'นรกร มากทุ่งคา',s:15,p:'เด็กชาย'},{id:'53207',n:'ปิโย เหลืองโสภาพรรณ',s:16,p:'เด็กชาย'},{id:'53208',n:'ปุนยธร ชลวิริยะกุล',s:17,p:'เด็กชาย'},{id:'53209',n:'เปรมชล ไชยเม็ง',s:18,p:'เด็กชาย'},{id:'53210',n:'เพชรดนัย บุญไพศาลเสรี',s:19,p:'เด็กชาย'},{id:'53211',n:'มนปณต จงมีสุข',s:20,p:'เด็กชาย'},{id:'53212',n:'รฐนนท์ อิ่มสวาสดิ์',s:21,p:'เด็กชาย'},{id:'53213',n:'รัชพล ฤกษ์ปิยะทรัพย์',s:22,p:'เด็กชาย'},{id:'53214',n:'ศุภชัย พันธุ์รัศมีมั่น',s:23,p:'เด็กชาย'},{id:'53215',n:'สิรภพ เทียนปิ๋วโรจน์',s:24,p:'เด็กชาย'},{id:'53216',n:'สุกนต์ธี กาบกระโทก',s:25,p:'เด็กชาย'},{id:'53217',n:'อริยะ แดงเหมือน',s:26,p:'เด็กชาย'},{id:'53218',n:'อัยการ บุญเสริม',s:27,p:'เด็กชาย'},{id:'53219',n:'อิทธิบูรณ์ ไทยธีระเสถียร',s:28,p:'เด็กชาย'},{id:'53220',n:'เอื้ออังกูร เกษตรทวีทรัพย์',s:29,p:'เด็กชาย'},{id:'53229',n:'ณัฐพัฒน์ ถนอมสัตย์',s:30,p:'เด็กชาย'}],
+  5:[{id:'53221',n:'กรฤต ซื่อพร้อม',s:1,p:'เด็กชาย'},{id:'53222',n:'กันตพัฒน์ ฉัตรรัตนวุฒิ',s:2,p:'เด็กชาย'},{id:'53223',n:'จิรัฏฐ์ เถาว์จันทร์',s:3,p:'เด็กชาย'},{id:'53224',n:'จิรัฏฐ์ วิมลรัตน์',s:4,p:'เด็กชาย'},{id:'53225',n:'ชานนท์ ขอบรูป',s:5,p:'เด็กชาย'},{id:'53226',n:'ณฐกฤต สาทพันธ์',s:6,p:'เด็กชาย'},{id:'53227',n:'ณัฐดนัย ดุริยะภัสสร',s:7,p:'เด็กชาย'},{id:'53228',n:'ณัฐพัชร์ รุจินพพร',s:8,p:'เด็กชาย'},{id:'53230',n:'ดนัยวัฒน์ แซ่โง้ว',s:9,p:'เด็กชาย'},{id:'53231',n:'ตรัย เตมีย์',s:10,p:'เด็กชาย'},{id:'53232',n:'ธนบดี ตั้วมาก',s:11,p:'เด็กชาย'},{id:'53233',n:'ธนาธิป ศรีวงศ์จรรยา',s:12,p:'เด็กชาย'},{id:'53234',n:'ธัญพิสิษฐ์ เสียดสูงเนิน',s:13,p:'เด็กชาย'},{id:'53235',n:'ธีธัช ศรีจำปา',s:14,p:'เด็กชาย'},{id:'53236',n:'นนธวัช ผาสุข',s:15,p:'เด็กชาย'},{id:'53237',n:'ปริญ ธีรนาทธนบดี',s:16,p:'เด็กชาย'},{id:'53238',n:'ปาณัสม์ รัฐนันทมงคล',s:17,p:'เด็กชาย'},{id:'53239',n:'พสิษฐ์ แตงอ่อน',s:18,p:'เด็กชาย'},{id:'53240',n:'พัชรวิศว์ วรกุลพาณิชย์',s:19,p:'เด็กชาย'},{id:'53241',n:'พิศิษฏ์ เฟื่องสังข์',s:20,p:'เด็กชาย'},{id:'53242',n:'พีรภาส พลเหลา',s:21,p:'เด็กชาย'},{id:'53243',n:'พีรวิชญ์ วงษ์จักร์',s:22,p:'เด็กชาย'},{id:'53244',n:'พีรวิชญ์ สิทธิเมธารักษ์',s:23,p:'เด็กชาย'},{id:'53245',n:'ภวิศ ฤกษ์เกรียงไกร',s:24,p:'เด็กชาย'},{id:'53246',n:'ภัทรกร ศิริสวย',s:25,p:'เด็กชาย'},{id:'53247',n:'ภาคิน ภักดีศรีสุวรรณ',s:26,p:'เด็กชาย'},{id:'53248',n:'ภานุพันธ์ เวศรานุรักษ์',s:27,p:'เด็กชาย'},{id:'53249',n:'รชต มูลธิจันทร์',s:28,p:'เด็กชาย'},{id:'53250',n:'รชต ลี้ละไกรวรรณ',s:29,p:'เด็กชาย'},{id:'53251',n:'รชต สมศักดิ์ตระกูล',s:30,p:'เด็กชาย'},{id:'53252',n:'รัฐพชรพล ศิริธนัชยศกร',s:31,p:'เด็กชาย'},{id:'53253',n:'วงศกร ฉันทพรเกษมจิต',s:32,p:'เด็กชาย'},{id:'53254',n:'วสุธา คุณากรธำรง',s:33,p:'เด็กชาย'},{id:'53255',n:'ศิรวิชญ์ ยิ่งยง',s:34,p:'เด็กชาย'},{id:'53256',n:'สิรดนัย จิตรตรีนิตย์',s:35,p:'เด็กชาย'},{id:'53257',n:'สุรีย์ลักษณ์ คูเจริญ',s:36,p:'เด็กชาย'},{id:'53259',n:'อชิรวิชย์ เลิศรัตนจินดา',s:37,p:'เด็กชาย'},{id:'53260',n:'อาชาไนย นามวงษ์',s:38,p:'เด็กชาย'},{id:'53419',n:'อัษศดิณย์ กลันทกสุวัณณ',s:39,p:'เด็กชาย'},{id:'53500',n:'เอกมณ จิตต์สม',s:40,p:'เด็กชาย'}],
+  6:[{id:'53261',n:'กมนทัต บุตรโสภา',s:1,p:'เด็กชาย'},{id:'53262',n:'กฤตชัย กุศลวงษ์',s:2,p:'เด็กชาย'},{id:'53263',n:'กฤตภาส ประเทืองผล',s:3,p:'เด็กชาย'},{id:'53264',n:'กิตติภัทร เจริญชนม์',s:4,p:'เด็กชาย'},{id:'53265',n:'คุปต์ธนัฐ คุ้มนุ่น',s:5,p:'เด็กชาย'},{id:'53266',n:'ฆนณัช จีนอนงค์',s:6,p:'เด็กชาย'},{id:'53267',n:'จิรทีปต์ ตากลม',s:7,p:'เด็กชาย'},{id:'53268',n:'ชนาเมธ พวงเพ็ชร',s:8,p:'เด็กชาย'},{id:'53269',n:'ณธกร มุหมีน',s:9,p:'เด็กชาย'},{id:'53270',n:'ณรัณวัตน์ สุนทรเสถียรกุล',s:10,p:'เด็กชาย'},{id:'53271',n:'ณัฐกรณ์ โตแตง',s:11,p:'เด็กชาย'},{id:'53272',n:'ธกร อนุชิตนานนท์',s:12,p:'เด็กชาย'},{id:'53273',n:'ธนกฤต สวัสดีมงคล',s:13,p:'เด็กชาย'},{id:'53274',n:'ธนกฤต แสงสว่าง',s:14,p:'เด็กชาย'},{id:'53275',n:'ธีรเวคินทร์ สีนาพันธ์',s:15,p:'เด็กชาย'},{id:'53276',n:'นนท์ปวิธ เกตุแก้ว',s:16,p:'เด็กชาย'},{id:'53277',n:'ปภัชเดช รักสัตย์',s:17,p:'เด็กชาย'},{id:'53278',n:'ปุญญพัฒน์ คร้ามไพบูลย์',s:18,p:'เด็กชาย'},{id:'53279',n:'พัชรพล สุขรักษา',s:19,p:'เด็กชาย'},{id:'53280',n:'พีรวิชช์ อินทะนีย์',s:20,p:'เด็กชาย'},{id:'53281',n:'ภัทรเศรษฐ์ ลิขิตวาศ',s:21,p:'เด็กชาย'},{id:'53282',n:'ภิญญาพัชญ์ รักซื่อ',s:22,p:'เด็กชาย'},{id:'53283',n:'ภูปกรณ์ ถุงน้ำคำ',s:23,p:'เด็กชาย'},{id:'53284',n:'ภูวิศ วรวงศ์',s:24,p:'เด็กชาย'},{id:'53285',n:'รัชชานนท์ ตุ้มปี่สุวรรณ',s:25,p:'เด็กชาย'},{id:'53286',n:'กรณ์พงศ์ สันติรักษ์โยธิน',s:26,p:'เด็กชาย'},{id:'53287',n:'ฤทธิพร บุรุษเลี่ยม',s:27,p:'เด็กชาย'},{id:'53289',n:'ศดิศ ปริญการ',s:28,p:'เด็กชาย'},{id:'53290',n:'ศุภวิชญ์ ศรีประสิทธิ์',s:29,p:'เด็กชาย'},{id:'53291',n:'ศุภากร สินทรัพย์',s:30,p:'เด็กชาย'},{id:'53292',n:'สินธร ชีวะธรรมานนท์',s:31,p:'เด็กชาย'},{id:'53293',n:'อชิรวัชญ์ ชื่นอยู่',s:32,p:'เด็กชาย'},{id:'53295',n:'อนาวิน สนตะคุ',s:33,p:'เด็กชาย'},{id:'53296',n:'อภิวัชร กุณะ',s:34,p:'เด็กชาย'},{id:'53297',n:'อริย บุญคง',s:35,p:'เด็กชาย'},{id:'53298',n:'อัครชัย ธาดานุกูลวัฒนา',s:36,p:'เด็กชาย'},{id:'53299',n:'อัครวินท์ ศรีสูงเนิน',s:37,p:'เด็กชาย'},{id:'53300',n:'เอลียาห์ พุ่มสวัสดิ์',s:38,p:'เด็กชาย'},{id:'53381',n:'กชนันท์ มิ่งนิคม',s:39,p:'เด็กชาย'},{id:'53616',n:'ศุภกฤต ศิริรักษ์',s:40,p:'เด็กชาย'}],
+  7:[{id:'53301',n:'คุณาสิน ทรัพย์แสนมา',s:1,p:'เด็กชาย'},{id:'53302',n:'ชนวีร์ เอี่ยมปริก',s:2,p:'เด็กชาย'},{id:'53303',n:'ญาณวุฒิ อดุลย์เดช',s:3,p:'เด็กชาย'},{id:'53304',n:'ฐาพล ทัพซ้าย',s:4,p:'เด็กชาย'},{id:'53305',n:'ณภัทร แสงนาค',s:5,p:'เด็กชาย'},{id:'53306',n:'ณัฏฐ์ธนัน ปัญสุวรรณวงศ์',s:6,p:'เด็กชาย'},{id:'53307',n:'ณัฏฐรกรณ์ เสฏฐิประพา',s:7,p:'เด็กชาย'},{id:'53308',n:'เดชาวัจน์ กิจหิรัญไชยกุล',s:8,p:'เด็กชาย'},{id:'53309',n:'ทิวกร สิทธิโชค',s:9,p:'เด็กชาย'},{id:'53310',n:'ธนชานนท์ คำภิรมย์',s:10,p:'เด็กชาย'},{id:'53311',n:'ธนเดช แซ่ชิ่น',s:11,p:'เด็กชาย'},{id:'53312',n:'ธนพัชร์ ก่อเกียรติธัญกร',s:12,p:'เด็กชาย'},{id:'53313',n:'ธีรธรรม์ ศิริศักดิ์สมบูรณ์',s:13,p:'เด็กชาย'},{id:'53314',n:'ธีรภัทร ราชแก้ว',s:14,p:'เด็กชาย'},{id:'53315',n:'ธีรากรณ์ ถังเจริญโรจน์',s:15,p:'เด็กชาย'},{id:'53316',n:'นาวา มีศิริ',s:16,p:'เด็กชาย'},{id:'53317',n:'ปณะวัจน์ ยงค์เดชเชาว์สกุล',s:17,p:'เด็กชาย'},{id:'53318',n:'ปภังกร บางยิ้ม',s:18,p:'เด็กชาย'},{id:'53319',n:'ปวิธ สุขพันธุ์ถาวร',s:19,p:'เด็กชาย'},{id:'53320',n:'ปัณณวิชย์ วิริยะเมธานนท์',s:20,p:'เด็กชาย'},{id:'53321',n:'ปารินทร์ หยกอุบล',s:21,p:'เด็กชาย'},{id:'53322',n:'ภาสกร ปรือปรัง',s:22,p:'เด็กชาย'},{id:'53323',n:'ภูริปพัส พันศรี',s:23,p:'เด็กชาย'},{id:'53324',n:'มังกร มาตรงามเมือง',s:24,p:'เด็กชาย'},{id:'53325',n:'มังกรก้าว อัตตะไพบูลย์',s:25,p:'เด็กชาย'},{id:'53326',n:'รชวิชญ์ วงศ์จิตราทร',s:26,p:'เด็กชาย'},{id:'53327',n:'รณพีร์ ชารีรักษ์',s:27,p:'เด็กชาย'},{id:'53328',n:'รพีพงศ์ พรพิชญานันท์',s:28,p:'เด็กชาย'},{id:'53329',n:'แลนนาร์ด ซื่อ เลอร์',s:29,p:'เด็กชาย'},{id:'53330',n:'วัชรนนท์ โตอดิเทพ',s:30,p:'เด็กชาย'},{id:'53331',n:'วัชรพล สายสะเกษ',s:31,p:'เด็กชาย'},{id:'53332',n:'ศิรณัฏฐ ไพรอนันต์',s:32,p:'เด็กชาย'},{id:'53333',n:'ศิรวิชญ์ วิเศษ',s:33,p:'เด็กชาย'},{id:'53334',n:'ศิริวัฒนา นามมา',s:34,p:'เด็กชาย'},{id:'53335',n:'ศุพศิน พรมวิชัย',s:35,p:'เด็กชาย'},{id:'53336',n:'สุประวีณ์ สุวรรณฉวี',s:36,p:'เด็กชาย'},{id:'53337',n:'สุวพิชญ์ รักษ์ธนอนันต์',s:37,p:'เด็กชาย'},{id:'53338',n:'หลักฟ้า อ้นประเสริฐ',s:38,p:'เด็กชาย'},{id:'53339',n:'อภินันธ์ เดชาโชติคุณ',s:39,p:'เด็กชาย'},{id:'53340',n:'อิทธิพัทธ์ สุ่มสม',s:40,p:'เด็กชาย'}],
+  8:[{id:'53341',n:'กฤชนันต์ ตันติตยาพงษ์',s:1,p:'เด็กชาย'},{id:'53342',n:'กฤตภาส ไพบูลย์',s:2,p:'เด็กชาย'},{id:'53343',n:'กฤติธี แสนนาม',s:3,p:'เด็กชาย'},{id:'53344',n:'ก้องภพ บำรุงตน',s:4,p:'เด็กชาย'},{id:'53345',n:'ครวัฐ จรูญจิรเสถียร',s:5,p:'เด็กชาย'},{id:'53346',n:'ชนทัช ลีลาวัตร',s:6,p:'เด็กชาย'},{id:'53347',n:'ชยพล คำหมอน',s:7,p:'เด็กชาย'},{id:'53348',n:'ณัฐชัย ห้องแซง',s:8,p:'เด็กชาย'},{id:'53349',n:'ณัฐพงค์ ชมภู',s:9,p:'เด็กชาย'},{id:'53350',n:'ตฤณ ภาดา',s:10,p:'เด็กชาย'},{id:'53351',n:'ธนกฤต จันต๊ะบุญ',s:11,p:'เด็กชาย'},{id:'53352',n:'ธนภัทร เรณูขจร',s:12,p:'เด็กชาย'},{id:'53353',n:'ธรรมสรณ์ ทองโพธิ์ศรี',s:13,p:'เด็กชาย'},{id:'53354',n:'ธฤทธ์พงศ์ บุญเกตุ',s:14,p:'เด็กชาย'},{id:'53355',n:'ธัชกร พิรารักษ์',s:15,p:'เด็กชาย'},{id:'53356',n:'ธารา วงค์ถนอม',s:16,p:'เด็กชาย'},{id:'53357',n:'ธีรวีร์ เถาวัลณีย์',s:17,p:'เด็กชาย'},{id:'53358',n:'นนท์ณภัทท์ หวัดสนิท',s:18,p:'เด็กชาย'},{id:'53359',n:'ปรัชญ์ สัตยวงศ์ทิพย์',s:19,p:'เด็กชาย'},{id:'53360',n:'ปรานต์ เปรมปรี',s:20,p:'เด็กชาย'},{id:'53361',n:'ปองคุน โปร่งนาม',s:21,p:'เด็กชาย'},{id:'53362',n:'ปัณณ์ณภณ ศรีพนมวัลย์',s:22,p:'เด็กชาย'},{id:'53363',n:'พงศ์วชิระ ปรีชากิจไชยกุล',s:23,p:'เด็กชาย'},{id:'53364',n:'พชรวัฒน์ ภูมิสวัสดิ์',s:24,p:'เด็กชาย'},{id:'53365',n:'พอเพียง กีรติเธียรเลิศ',s:25,p:'เด็กชาย'},{id:'53366',n:'พีรพัฒน์ หงษ์ทอง',s:26,p:'เด็กชาย'},{id:'53367',n:'ภูริทัต ผิวงาม',s:27,p:'เด็กชาย'},{id:'53368',n:'มงคล แสนสาร',s:28,p:'เด็กชาย'},{id:'53369',n:'มนูญศักดิ์ รัตนศรีสอางค์',s:29,p:'เด็กชาย'},{id:'53370',n:'วริษฐ์ ดีมาก',s:30,p:'เด็กชาย'},{id:'53371',n:'วัชรากร สุภาผล',s:31,p:'เด็กชาย'},{id:'53372',n:'วิสุทธิ์ ธนาศิริกุลธรณ์',s:32,p:'เด็กชาย'},{id:'53373',n:'ศิวะกรณ์ วุฒิรัตน์',s:33,p:'เด็กชาย'},{id:'53374',n:'สรวิชญ์ วัฒนไพโรจน์รัตน์',s:34,p:'เด็กชาย'},{id:'53375',n:'สิงหพัฒน์ ลิขิตอุดมทรัพย์',s:35,p:'เด็กชาย'},{id:'53376',n:'สุรดิษ วิวัฒนวานิช',s:36,p:'เด็กชาย'},{id:'53377',n:'อชิรญาณ์กรณ์ ศรประสิทธิ์',s:37,p:'เด็กชาย'},{id:'53378',n:'อภิวัชร์ สวนแก้ว',s:38,p:'เด็กชาย'},{id:'53379',n:'อัศวา สุขสวัสดิ์เสรีกุล',s:39,p:'เด็กชาย'},{id:'53380',n:'อิสสระ เตชะมา',s:40,p:'เด็กชาย'}],
+  9:[{id:'53382',n:'กรวีร์ สุวรรณศิริ',s:1,p:'เด็กชาย'},{id:'53383',n:'กฤดิทัต จันทร์นิ่ม',s:2,p:'เด็กชาย'},{id:'53384',n:'กันติพัส บุญส่งสวัสดิ์',s:3,p:'เด็กชาย'},{id:'53385',n:'คีตา เนื่องจำนงค์',s:4,p:'เด็กชาย'},{id:'53386',n:'จิรพัฒน์ บรรจงปัญญากุล',s:5,p:'เด็กชาย'},{id:'53387',n:'ชวกร ไกรกาญจนวัฒน์',s:6,p:'เด็กชาย'},{id:'53388',n:'ชวกร พลายพิชิต',s:7,p:'เด็กชาย'},{id:'53389',n:'ชิษณุชา สกุลทรงเดช',s:8,p:'เด็กชาย'},{id:'53390',n:'ชิษณุพงษ์ สุขเกษม',s:9,p:'เด็กชาย'},{id:'53391',n:'ชิษณุพงษ์ อุตตะระนาค',s:10,p:'เด็กชาย'},{id:'53392',n:'ณัฐวุฒิ วาสนาเสถียร',s:11,p:'เด็กชาย'},{id:'53393',n:'ธนณัฏฐ์ สิทธิสิริกฤษ',s:12,p:'เด็กชาย'},{id:'53394',n:'เนมิราช จริยธรรมานุกูล',s:13,p:'เด็กชาย'},{id:'53395',n:'บุญวรุตม์ จันทร์เชื้อ',s:14,p:'เด็กชาย'},{id:'53396',n:'ปัฐพงศ์ วิรัชนีภรณ์',s:15,p:'เด็กชาย'},{id:'53397',n:'ปัณณภัส โพธะเลศ',s:16,p:'เด็กชาย'},{id:'53399',n:'ปุญญพัฒน์ แก้วงาม',s:17,p:'เด็กชาย'},{id:'53400',n:'พงศธร เศรษฐาพงศ์',s:18,p:'เด็กชาย'},{id:'53401',n:'พชรพล สุขพันธุ์ถาวร',s:19,p:'เด็กชาย'},{id:'53402',n:'ภูดิท พงษา',s:20,p:'เด็กชาย'},{id:'53403',n:'ภูรพี พูลสวัสดิ์',s:21,p:'เด็กชาย'},{id:'53404',n:'ภูริชวิศิษฐ์ ไชยเวศ',s:22,p:'เด็กชาย'},{id:'53405',n:'ภูริณัฐ ฮึกหาญตระกูล',s:23,p:'เด็กชาย'},{id:'53406',n:'ภูรินท์ สุรภาพเกรียงไกร',s:24,p:'เด็กชาย'},{id:'53407',n:'มหาสมุทร สิทธิโชค',s:25,p:'เด็กชาย'},{id:'53408',n:'รัฐพันธ์ ปานทอง',s:26,p:'เด็กชาย'},{id:'53409',n:'รัตนาธิเบศร์ แจ้งสุข',s:27,p:'เด็กชาย'},{id:'53410',n:'วรพล ทองศรีอ้น',s:28,p:'เด็กชาย'},{id:'53411',n:'ศิรสิทธิ์ จดแตง',s:29,p:'เด็กชาย'},{id:'53412',n:'ศุภวิชญ์ ทองเจือ',s:30,p:'เด็กชาย'},{id:'53413',n:'ศุภวิชญ์ อิฐงาม',s:31,p:'เด็กชาย'},{id:'53414',n:'สุวพิชญ์ สละรักษ์',s:32,p:'เด็กชาย'},{id:'53415',n:'อชิรวิชญ์ เทศประสงค์',s:33,p:'เด็กชาย'},{id:'53416',n:'อธิปไตย ทองระอา',s:34,p:'เด็กชาย'},{id:'53417',n:'อภินันท์ บำรุงจิตต์',s:35,p:'เด็กชาย'},{id:'53418',n:'อรรถสิทธิ์ จันทร',s:36,p:'เด็กชาย'},{id:'53420',n:'เอกบัณฑิตย์ โยธาคง',s:37,p:'เด็กชาย'},{id:'53587',n:'ชัชพงศ์ พันธานนท์',s:38,p:'เด็กชาย'},{id:'53603',n:'ปิ่นปินัทธ์ รองวัง',s:39,p:'เด็กชาย'},{id:'53865',n:'ญาณวุฒิ ประมูลศรี',s:40,p:'เด็กชาย'}],
+  10:[{id:'53421',n:'กริชกวินทร์ พันธ์ปัญญากรกุล',s:1,p:'เด็กชาย'},{id:'53422',n:'กฤชณัฎฐ์ ปิญชาน์อนันต์',s:2,p:'เด็กชาย'},{id:'53423',n:'กฤติน ดำเนินสวัสดิ์',s:3,p:'เด็กชาย'},{id:'53424',n:'กิตติภพ ทวีทรัพย์ล้ำเลิศ',s:4,p:'เด็กชาย'},{id:'53425',n:'จิตรภณ กิติคุณ',s:5,p:'เด็กชาย'},{id:'53426',n:'จิรายุ อ่ำเอกงาม',s:6,p:'เด็กชาย'},{id:'53427',n:'ชวรัตน์ ดิษเจริญ',s:7,p:'เด็กชาย'},{id:'53428',n:'โชติพงษ์ บุญธกานนท์',s:8,p:'เด็กชาย'},{id:'53429',n:'ณณณ กฤตไกวัล',s:9,p:'เด็กชาย'},{id:'53430',n:'ณปกรณ์ นิธิโรจน์ปัญญา',s:10,p:'เด็กชาย'},{id:'53431',n:'ณเสฏฐ์ ติวากุลพิสิทธิ์',s:11,p:'เด็กชาย'},{id:'53432',n:'ณัฐภัทร นุ่มศรี',s:12,p:'เด็กชาย'},{id:'53433',n:'ณัฐวัฒน์ เตชะพิทักษ์ธรรม',s:13,p:'เด็กชาย'},{id:'53434',n:'ณัฐศิวัช ยงค์พะเนาว์',s:14,p:'เด็กชาย'},{id:'53435',n:'เตชินท์ โพธิ์ศรี',s:15,p:'เด็กชาย'},{id:'53436',n:'ธนิน จุติวิภาวีกุล',s:16,p:'เด็กชาย'},{id:'53437',n:'ธนิษฐ์ นรินทร์ชาติ',s:17,p:'เด็กชาย'},{id:'53438',n:'ธันยธรณ์ กิติสารวัณโณ',s:18,p:'เด็กชาย'},{id:'53439',n:'ธีธัช รุ่งเรือง',s:19,p:'เด็กชาย'},{id:'53440',n:'ปลวัชร พ่อสาร',s:20,p:'เด็กชาย'},{id:'53441',n:'ปัณณทัต มั่งคั่ง',s:21,p:'เด็กชาย'},{id:'53442',n:'ปัณณวัชร์ จรูญศรุติโรจน์',s:22,p:'เด็กชาย'},{id:'53443',n:'พิชญนันท์ วันประดุง',s:23,p:'เด็กชาย'},{id:'53444',n:'พิรชัช เจริญสุข',s:24,p:'เด็กชาย'},{id:'53445',n:'พิษณุวัชร์ สาลีพงษ์',s:25,p:'เด็กชาย'},{id:'53446',n:'พีรดล สิมาชัย',s:26,p:'เด็กชาย'},{id:'53447',n:'ภีมภัทร พิทักษ์อมรพันธ์',s:27,p:'เด็กชาย'},{id:'53448',n:'ภูธเนศ พันเดช',s:28,p:'เด็กชาย'},{id:'53449',n:'ภูมภัชร พิทักษ์อมรพันธ์',s:29,p:'เด็กชาย'},{id:'53450',n:'เมธัส จันทร์โต',s:30,p:'เด็กชาย'},{id:'53451',n:'รชพัส เจริญศรี',s:31,p:'เด็กชาย'},{id:'53452',n:'รณกร แสงบัวท้าว',s:32,p:'เด็กชาย'},{id:'53453',n:'รุจณฐวีร์ พัฒนสิงห์',s:33,p:'เด็กชาย'},{id:'53454',n:'วัชธภนน์ สงวนทรัพย์',s:34,p:'เด็กชาย'},{id:'53455',n:'วีรพล ยางงาม',s:35,p:'เด็กชาย'},{id:'53456',n:'ศรัณย์พงศ์ พุทธภูมิ',s:36,p:'เด็กชาย'},{id:'53457',n:'ศุภกฤต เลิศฤทธิ์ศิริกุล',s:37,p:'เด็กชาย'},{id:'53458',n:'ศุภวิชญ์ สิริไพบูลย์วงษ์',s:38,p:'เด็กชาย'},{id:'53459',n:'เศรษฐวิชญ์ เอ็งพัวศรี',s:39,p:'เด็กชาย'},{id:'53460',n:'อวุฒินันท์ นิลสมบรูณ์',s:40,p:'เด็กชาย'}],
+  11:[{id:'53461',n:'กฤชปภพ ศิริรัตน์',s:1,p:'เด็กชาย'},{id:'53462',n:'กฤตย์อังกูร กิ่งแก้ว',s:2,p:'เด็กชาย'},{id:'53463',n:'กันต์ทร โคติวงศ์',s:3,p:'เด็กชาย'},{id:'53464',n:'จตุรภัทร สุรดิษฐกุล',s:4,p:'เด็กชาย'},{id:'53465',n:'จิรภัทร บุญฤทธิ์',s:5,p:'เด็กชาย'},{id:'53466',n:'ชนันธร คำทอง',s:6,p:'เด็กชาย'},{id:'53467',n:'ชนันธร ศิริแสง',s:7,p:'เด็กชาย'},{id:'53468',n:'ชวินธร วงศ์จำรัส',s:8,p:'เด็กชาย'},{id:'53469',n:'ฐานกูล เรืองธนาภัทร์',s:9,p:'เด็กชาย'},{id:'53470',n:'ฑีรกร คำวงค์',s:10,p:'เด็กชาย'},{id:'53471',n:'ณพล อาคมวัฒนะ',s:11,p:'เด็กชาย'},{id:'53472',n:'ณภัค ภักดี',s:12,p:'เด็กชาย'},{id:'53473',n:'ณัฏฐกิตติ์ รักกะสิวิทย์',s:13,p:'เด็กชาย'},{id:'53474',n:'นภัทร เปรมอยู่',s:14,p:'เด็กชาย'},{id:'53475',n:'ธนภัทร วชิรสกุลชัย',s:15,p:'เด็กชาย'},{id:'53476',n:'ธนวัฒน์ สมัย',s:16,p:'เด็กชาย'},{id:'53477',n:'นิตชคุณ คำพาลี',s:17,p:'เด็กชาย'},{id:'53478',n:'นิติธร แก้วนิล',s:18,p:'เด็กชาย'},{id:'53479',n:'นิติธร สุนทรตรึก',s:19,p:'เด็กชาย'},{id:'53480',n:'ปองธรรม คชวัตร์',s:20,p:'เด็กชาย'},{id:'53481',n:'ปัณณวิชญ์ อินทอง',s:21,p:'เด็กชาย'},{id:'53482',n:'ภาธรธฤต พิมจันทร์',s:22,p:'เด็กชาย'},{id:'53483',n:'ยศภัทร เติมใจวิวัฒน์',s:23,p:'เด็กชาย'},{id:'53484',n:'รพีพล นันทพานิช',s:24,p:'เด็กชาย'},{id:'53485',n:'รัชชานนท์ โยโล',s:25,p:'เด็กชาย'},{id:'53486',n:'วรชัย ดีอาจ',s:26,p:'เด็กชาย'},{id:'53487',n:'วรธนธรณ์ เชื้อชะเอม',s:27,p:'เด็กชาย'},{id:'53488',n:'วัชรพงษ์ ศิริกานต์นนท์',s:28,p:'เด็กชาย'},{id:'53489',n:'วิธวินท์ อินทร์ลี',s:29,p:'เด็กชาย'},{id:'53490',n:'ศิรเดช กรกชมาศ',s:30,p:'เด็กชาย'},{id:'53491',n:'ศิรเมศร์ เบญจเรืองโรจน์',s:31,p:'เด็กชาย'},{id:'53492',n:'เศรษฐพงศ์ อนันต์',s:32,p:'เด็กชาย'},{id:'53493',n:'สิริวัฒน์ คงเสรี',s:33,p:'เด็กชาย'},{id:'53494',n:'สุกฤษ ปิระนันท์',s:34,p:'เด็กชาย'},{id:'53495',n:'สุพสิษฐ์ กิตติคุณ',s:35,p:'เด็กชาย'},{id:'53496',n:'หัสดล เดือนเด่น',s:36,p:'เด็กชาย'},{id:'53497',n:'อธิษฐ์ คำเเหง',s:37,p:'เด็กชาย'},{id:'53498',n:'อัครนันท์ อัครไชยพงศ์',s:38,p:'เด็กชาย'},{id:'53499',n:'อาทิวราห์ แก้วเมฆ',s:39,p:'เด็กชาย'},{id:'53624',n:'ธนพรรดิ มงคลจีรวัฒน์',s:40,p:'เด็กชาย'}],
+  12:[{id:'53501',n:'กรภัทร เจริญมิ่งขวัญ',s:1,p:'เด็กชาย'},{id:'53502',n:'กอบธนัช ก้งซุย',s:2,p:'เด็กชาย'},{id:'53503',n:'เจริญโชค ปิยัง',s:3,p:'เด็กชาย'},{id:'53504',n:'ชนาธิป วิมลรัตน์',s:4,p:'เด็กชาย'},{id:'53505',n:'ชนุดม แก้วจินดา',s:5,p:'เด็กชาย'},{id:'53506',n:'ชิติสรรค์ คำหลวง',s:6,p:'เด็กชาย'},{id:'53507',n:'ฐิติภัทร เกียรติกิตตินันท์',s:7,p:'เด็กชาย'},{id:'53508',n:'กิตติเชษฐ์ ซื่อตรงธมนันท์',s:8,p:'เด็กชาย'},{id:'53509',n:'ณกร คุ้มทรัพย์',s:9,p:'เด็กชาย'},{id:'53510',n:'ณัฏฐนันท์ เผือกเอี่ยม',s:10,p:'เด็กชาย'},{id:'53511',n:'ณัฐดนัย จันทร์ส้ม',s:11,p:'เด็กชาย'},{id:'53512',n:'ณัฐเศรษฐ โกจันทึก',s:12,p:'เด็กชาย'},{id:'53513',n:'เตชินท์ ศิริกุลชา',s:13,p:'เด็กชาย'},{id:'53514',n:'ธนกฤต อ่ำสาริกา',s:14,p:'เด็กชาย'},{id:'53515',n:'ธนดล โสรักษา',s:15,p:'เด็กชาย'},{id:'53516',n:'ธนภัทร อยู่บุรี',s:16,p:'เด็กชาย'},{id:'53517',n:'ธนวัฒน์ ปาณะจรัสพงศ์',s:17,p:'เด็กชาย'},{id:'53518',n:'ธัณย์พศุตม์ รัตนกมลกุล',s:18,p:'เด็กชาย'},{id:'53519',n:'ธีรวัฒน์ อุมชัยชนะ',s:19,p:'เด็กชาย'},{id:'53520',n:'บูรพา ถาวร',s:20,p:'เด็กชาย'},{id:'53521',n:'ปัณณทัต ประเสริฐสิน',s:21,p:'เด็กชาย'},{id:'53522',n:'พงศ์พัฒน์ คำนึงธรรม',s:22,p:'เด็กชาย'},{id:'53523',n:'พรพิทักษ์ ไชยคำยวง',s:23,p:'เด็กชาย'},{id:'53524',n:'พรภวิษย์ ติยะทวีลาภยศ',s:24,p:'เด็กชาย'},{id:'53525',n:'พลภัทร จิตติวัฒนพงศ์',s:25,p:'เด็กชาย'},{id:'53526',n:'พสธร ทวิชาโรดม',s:26,p:'เด็กชาย'},{id:'53527',n:'พิตรพิบูล ศรีสุนันท์โชติ',s:27,p:'เด็กชาย'},{id:'53528',n:'พิธา อุดมรัตน์',s:28,p:'เด็กชาย'},{id:'53529',n:'ภคิน ใจใหญ่',s:29,p:'เด็กชาย'},{id:'53530',n:'รวินท์ ธิติอนันต์ปกรณ์',s:30,p:'เด็กชาย'},{id:'53531',n:'ฤชานนท์ กฤชมลายู',s:31,p:'เด็กชาย'},{id:'53532',n:'สยุมภู สินเนืองนอง',s:32,p:'เด็กชาย'},{id:'53533',n:'สรนภ รองศรีแย้ม',s:33,p:'เด็กชาย'},{id:'53534',n:'บรรณวัฒน์ เสริมสันติธรรม',s:34,p:'เด็กชาย'},{id:'53535',n:'สรวิชญ์ มูสิกะเจริญ',s:35,p:'เด็กชาย'},{id:'53536',n:'สิรวัจย์ สิรีปานเดย์',s:36,p:'เด็กชาย'},{id:'53537',n:'สุกฤต อู่ไทย',s:37,p:'เด็กชาย'},{id:'53538',n:'อภิลักษณ์ สิงห์ลอ',s:38,p:'เด็กชาย'},{id:'53540',n:'อิสริยะ ศิริเรืองวานิช',s:39,p:'เด็กชาย'},{id:'53907',n:'อัศวิน เทพพิทักษ์',s:40,p:'เด็กชาย'}],
+  13:[{id:'53541',n:'กฤตกนก แป้นชูผล',s:1,p:'เด็กชาย'},{id:'53542',n:'กฤตพร ชังเรือง',s:2,p:'เด็กชาย'},{id:'53543',n:'กฤตพล ขวัญสกุลวิวัฒน์',s:3,p:'เด็กชาย'},{id:'53544',n:'กันต์ธีภพ ปัญญารัตนะ',s:4,p:'เด็กชาย'},{id:'53545',n:'เกียรติคุณ เล็กรัตน์',s:5,p:'เด็กชาย'},{id:'53546',n:'ไกรวิชญ์ วงษ์ขาว',s:6,p:'เด็กชาย'},{id:'53547',n:'เขมทัต สอนพิมพ์',s:7,p:'เด็กชาย'},{id:'53548',n:'จิณณธรรม พูลเจริญ',s:8,p:'เด็กชาย'},{id:'53549',n:'ชญานนท์ หยั่งบุญ',s:9,p:'เด็กชาย'},{id:'53550',n:'ชนกันต์ ผลดี',s:10,p:'เด็กชาย'},{id:'53551',n:'ชนมภูมิ ปิติควร',s:11,p:'เด็กชาย'},{id:'53552',n:'ชลธี มาเวช',s:12,p:'เด็กชาย'},{id:'53553',n:'ชินชาติ บุญนุ่ม',s:13,p:'เด็กชาย'},{id:'53554',n:'ญาณพัตน ปานเพชร',s:14,p:'เด็กชาย'},{id:'53555',n:'ฑีฆายุ ทรงพร',s:15,p:'เด็กชาย'},{id:'53556',n:'ณัฐดนัย จันทร์เทพ',s:16,p:'เด็กชาย'},{id:'53557',n:'ณัฐภูมิ รังษีวงศ์',s:17,p:'เด็กชาย'},{id:'53558',n:'เดชาวิชญ์ วงศ์ผดุงธรรม',s:18,p:'เด็กชาย'},{id:'53559',n:'ธนกฤต บุญคล่องขยัน',s:19,p:'เด็กชาย'},{id:'53560',n:'ปกรณ์ ชาประเสริฐ',s:20,p:'เด็กชาย'},{id:'53561',n:'ปณพ กังญานนท์',s:21,p:'เด็กชาย'},{id:'53562',n:'ปัณวิทย์ ฝ่ายคำมี',s:22,p:'เด็กชาย'},{id:'53563',n:'พิชพลัฏฐ์ พิริยาพรรณ',s:23,p:'เด็กชาย'},{id:'53564',n:'ภัคพล โคตระภู',s:24,p:'เด็กชาย'},{id:'53565',n:'ภากร คลี่แก้ว',s:25,p:'เด็กชาย'},{id:'53566',n:'ภานุดล กฤษณานุวัตร',s:26,p:'เด็กชาย'},{id:'53567',n:'ภีมากร อิ่มอ่อง',s:27,p:'เด็กชาย'},{id:'53568',n:'ภูผา บรรจงลิขิตกุล',s:28,p:'เด็กชาย'},{id:'53569',n:'โภคินสิชฌ์ สังข์ทองเดชาภณ',s:29,p:'เด็กชาย'},{id:'53570',n:'มีรัก มีฤทธิ์',s:30,p:'เด็กชาย'},{id:'53571',n:'เมฆา ธนะวัฑฒโก',s:31,p:'เด็กชาย'},{id:'53572',n:'วรภพ เนาว์วัน',s:32,p:'เด็กชาย'},{id:'53573',n:'ศรัณพงศ์ พรหมโลก',s:33,p:'เด็กชาย'},{id:'53574',n:'ศรัณย์พงศ์ อุดมสวัสดิ์',s:34,p:'เด็กชาย'},{id:'53575',n:'ศิรภพ ศรีเขียวพงษ์',s:35,p:'เด็กชาย'},{id:'53576',n:'ศิวโชติ เรืองศักดิ์',s:36,p:'เด็กชาย'},{id:'53577',n:'ศุกลภัทร ปรีเปรม',s:37,p:'เด็กชาย'},{id:'53578',n:'เศรษฐ์ชวิศ บัวเขียว',s:38,p:'เด็กชาย'},{id:'53579',n:'สิทธา วุฒิสารวรากรณ์',s:39,p:'เด็กชาย'},{id:'53580',n:'อริย์ธัช คงชยาสุขวัฒน์',s:40,p:'เด็กชาย'}],
+  14:[{id:'53581',n:'กฤตภาส เหล็กกล้า',s:1,p:'เด็กชาย'},{id:'53582',n:'กันตพิชญ์ ศรีสำราญรุ่งเรือง',s:2,p:'เด็กชาย'},{id:'53583',n:'คุณานนท์ มัยขุนทด',s:3,p:'เด็กชาย'},{id:'53584',n:'จักรกฤษณ์ ไพรอนันต์',s:4,p:'เด็กชาย'},{id:'53585',n:'จักรพันธ์ เพิ่มพูล',s:5,p:'เด็กชาย'},{id:'53586',n:'ชยานันต์ จิตราภิรมย์',s:6,p:'เด็กชาย'},{id:'53588',n:'ชุติพนธ์ ประวันนา',s:7,p:'เด็กชาย'},{id:'53589',n:'ฐากูร อุ่นสิงหา',s:8,p:'เด็กชาย'},{id:'53590',n:'ณัชณ์พัฒน์ ทองจันทร์',s:9,p:'เด็กชาย'},{id:'53591',n:'ณัฏฐพล แก้วคำ',s:10,p:'เด็กชาย'},{id:'53592',n:'ไตรสรณ์ สุกฤษฏิ์ฌาณภัช',s:11,p:'เด็กชาย'},{id:'53593',n:'ทินภัทร ลำดวน',s:12,p:'เด็กชาย'},{id:'53594',n:'ธนโชติ เลาเลิศ',s:13,p:'เด็กชาย'},{id:'53595',n:'ธนวัฒน์ ชมศาสตร์',s:14,p:'เด็กชาย'},{id:'53596',n:'ธรรม์ บุญเจริญ',s:15,p:'เด็กชาย'},{id:'53597',n:'ธีรเดช ช่วยงาน',s:16,p:'เด็กชาย'},{id:'53598',n:'นนท์ปวิธ ถวิลญาติทิพย์',s:17,p:'เด็กชาย'},{id:'53599',n:'นภสินธุ์ นิ่มนาง',s:18,p:'เด็กชาย'},{id:'53600',n:'นาคิน แนบสนิท',s:19,p:'เด็กชาย'},{id:'53601',n:'ปกรณ์ มาศศรี',s:20,p:'เด็กชาย'},{id:'53602',n:'ปัญญารัตน์ ทองบุญ',s:21,p:'เด็กชาย'},{id:'53604',n:'พันธุ์วรา เหล่าวราพันธุ์',s:22,p:'เด็กชาย'},{id:'53605',n:'พิชญ์ นานาศิลป์',s:23,p:'เด็กชาย'},{id:'53606',n:'พีรพัฒน์ ทองแพง',s:24,p:'เด็กชาย'},{id:'53607',n:'ภัทรโชติ อิ่มชม',s:25,p:'เด็กชาย'},{id:'53608',n:'ภูรินทร์ วิริยบัณฑร',s:26,p:'เด็กชาย'},{id:'53609',n:'ภูสิทธิ์ จีนธรรม',s:27,p:'เด็กชาย'},{id:'53610',n:'โรจน์ชวิณ ศรีสวัสดิ์',s:28,p:'เด็กชาย'},{id:'53611',n:'วงศ์ดรัณย์ ศิริกำธรกิจ',s:29,p:'เด็กชาย'},{id:'53612',n:'วัชราวิชญ์ อธิวัฒน์เนติกุล',s:30,p:'เด็กชาย'},{id:'53613',n:'ศิรภัทร รักทอง',s:31,p:'เด็กชาย'},{id:'53614',n:'ศิวกร บุญนก',s:32,p:'เด็กชาย'},{id:'53615',n:'ศุภกร ฟองลม',s:33,p:'เด็กชาย'},{id:'53617',n:'ศุภฤกษ์ ศรีใส',s:34,p:'เด็กชาย'},{id:'53618',n:'ศุภวิชญ์ โล้กรุด',s:35,p:'เด็กชาย'},{id:'53619',n:'สัณหณัฐ สรวัฒน์นุกูล',s:36,p:'เด็กชาย'},{id:'53620',n:'สารัช รัตนะพิบูลย์กุล',s:37,p:'เด็กชาย'},{id:'53702',n:'ภวัฐศรัณ ทองดารา',s:38,p:'เด็กชาย'},{id:'53704',n:'นันทพัทธ์ ไชยศรีหา',s:39,p:'เด็กชาย'},{id:'53834',n:'ทรรชพล ดีอ่วม',s:40,p:'เด็กชาย'}]
+};
+
+const TEACHER_PW = '070235';
+
+// ─── State ────────────────────────────────────────────────────────────
+let currentUser = null, isTeacher = false, currentStu = null;
+let assignments = {};   // { hwKey: {...} }
+let submissions = {};   // { hwKey: { stuId: {...} } }
+let editKey = null, checkHwKey = null, checkRoom = 3;
+let pendingChecks = new Set();
+
+// ─── Loading ──────────────────────────────────────────────────────────
+function showLoad(txt){ document.getElementById('loading').classList.remove('hide'); document.getElementById('loadingText').textContent = txt||'กำลังโหลด...'; }
+function hideLoad(){ document.getElementById('loading').classList.add('hide'); }
+function syncDot(ok){ document.getElementById('syncStatus').innerHTML = `<span class="sync-dot ${ok?'sync-ok':'sync-err'}"></span>${ok?'เชื่อมต่อแล้ว':'ออฟไลน์'}`; }
+
+// ─── Firebase listeners ───────────────────────────────────────────────
+showLoad('กำลังเชื่อมต่อ Firebase...');
+let firstLoad = true;
+onValue(ref(db,'assignments'), snap => {
+  assignments = snap.val() || {};
+  syncDot(true);
+  if(currentUser) renderAll();
+  if(isTeacher) renderTeacher();
+  if(document.getElementById('checkModal').classList.contains('open')) renderChecklist();
+  if(firstLoad){
+    firstLoad = false;
+    hideLoad();
+    if(!currentUser) document.getElementById('loginCard').style.display = 'block';
+  }
+}, err => { syncDot(false); hideLoad(); toast('เชื่อมต่อ Firebase ไม่ได้ ❌'); document.getElementById('loginCard').style.display='block'; });
+
+onValue(ref(db,'submissions'), snap => {
+  submissions = snap.val() || {};
+  if(currentUser) renderAll();
+  if(isTeacher) renderTeacher();
+  if(document.getElementById('checkModal').classList.contains('open')) renderChecklist();
+});
+
+
+
+// ─── Auth ──────────────────────────────────────────────────────────────
+function login(){
+  const v = document.getElementById('idInput').value.trim();
+  document.getElementById('errMsg').classList.remove('show');
+  if(v === TEACHER_PW){
+    currentUser='teacher'; isTeacher=true; currentStu=null;
+    document.getElementById('loginCard').style.display='none';
+    document.getElementById('teacherCard').classList.add('show');
+    document.getElementById('profileCard').classList.remove('show');
+    document.getElementById('statsBar').style.display='none';
+    document.getElementById('tabsBar').style.display='flex';
+    document.getElementById('tabTeacher').style.display='block';
+    document.getElementById('tabPending').style.display='none';
+    document.getElementById('tabAll').style.display='none';
+    renderTeacher(); showTab('teacher'); toast('ยินดีต้อนรับ ครู 👩‍🏫');
+  } else {
+    const id = parseInt(v);
+    const stu = STUDENTS[id];
+    if(stu){
+      currentUser=String(id); isTeacher=false; currentStu=stu;
+      document.getElementById('loginCard').style.display='none';
+      document.getElementById('pAvatar').textContent = stu.p==='เด็กหญิง'?'🎀':'🎒';
+      document.getElementById('pPrefix').textContent = stu.p;
+      document.getElementById('pName').textContent   = stu.n;
+      document.getElementById('pRoom').textContent   = 'ม.2/'+stu.r;
+      document.getElementById('pSeat').textContent   = stu.s;
+      document.getElementById('pId').textContent     = id;
+      document.getElementById('profileCard').classList.add('show');
+      document.getElementById('teacherCard').classList.remove('show');
+      document.getElementById('statsBar').style.display='grid';
+      document.getElementById('tabsBar').style.display='flex';
+      document.getElementById('tabTeacher').style.display='none';
+      document.getElementById('tabPending').style.display='';
+      document.getElementById('tabAll').style.display='';
+      renderAll(); showTab('pending');
+      toast('สวัสดี '+stu.n.split(' ')[0]+' 🎉');
+    } else {
+      document.getElementById('errMsg').classList.add('show');
+      document.getElementById('idInput').focus();
+    }
+  }
+}
+window.login = login;
+document.getElementById('idInput').addEventListener('keydown', e=>{ if(e.key==='Enter') login(); });
+
+function logout(){
+  currentUser=null; isTeacher=false; currentStu=null;
+  document.getElementById('idInput').value='';
+  document.getElementById('profileCard').classList.remove('show');
+  document.getElementById('teacherCard').classList.remove('show');
+  document.getElementById('loginCard').style.display='block';
+  document.getElementById('statsBar').style.display='none';
+  document.getElementById('tabsBar').style.display='none';
+  document.getElementById('errMsg').classList.remove('show');
+}
+window.logout = logout;
+
+// ─── Tabs ─────────────────────────────────────────────────────────────
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  const el = document.getElementById('tab'+id.charAt(0).toUpperCase()+id.slice(1));
+  if(el) el.classList.add('active');
+  if(id==='teacher') renderTeacher();
+}
+window.showTab = showTab;
+
+// ─── Helpers ──────────────────────────────────────────────────────────
+function show(id){ const el=document.getElementById(id); if(el) el.style.display=''; }
+function hide(id){ const el=document.getElementById(id); if(el) el.style.display='none'; }
+function diff(due){ const d=new Date(due); d.setHours(23,59,59); return Math.ceil((d-new Date())/86400000); }
+function urgClass(days,sub){ if(sub)return'done'; if(days<0)return'done'; if(days<=1)return'urgent'; if(days<=3)return'soon'; return'normal'; }
+function badgeInfo(days,sub){
+  if(sub)return['bd','✅ ส่งแล้ว'];
+  if(days<0)return['bd','❌ เลยกำหนด'];
+  if(days===0)return['bu','🔴 วันนี้!'];
+  if(days===1)return['bu','⚠️ พรุ่งนี้'];
+  if(days<=3)return['bs','🟡 อีก '+days+' วัน'];
+  return['bn','🟢 อีก '+days+' วัน'];
+}
+function isSub(hwKey, uid){ const u=uid||currentUser; return !!(submissions[hwKey]&&submissions[hwKey][u]); }
+function fmtDate(d){ return new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}); }
+function hwVisible(hw){ if(!hw.room)return true; if(isTeacher)return true; return String(hw.room)===String(currentStu?.r); }
+function hwList(){ return Object.entries(assignments).map(([k,v])=>({...v,_key:k})).sort((a,b)=>new Date(a.due)-new Date(b.due)); }
+
+// ─── Render student cards ──────────────────────────────────────────────
+function hwCard(hw){
+  const days=diff(hw.due); const sub=isSub(hw._key);
+  const urg=urgClass(days,sub); const[bc,bl]=badgeInfo(days,sub);
+  const fileBtn = hw.fileUrl ? `<a class="file-badge" href="${hw.fileUrl}" target="_blank" rel="noopener">📎 ดาวน์โหลดใบงาน</a>` : '';
+  let subInfo='';
+  if(sub){
+    const rec=(submissions[hw._key]||{})[currentUser];
+    if(rec){
+      const tsBadge=rec.onTime===true?'<span class="ts-badge ts-ontime">✅ ตรงเวลา</span>':rec.onTime===false?'<span class="ts-badge ts-late">⏰ ส่งช้า</span>':'';
+      subInfo=`<div style="font-size:12px;color:var(--green);font-weight:700;margin-top:6px;">✅ ส่งงานแล้ว ${tsBadge}<br><span style="font-weight:400;color:#888;font-size:11px;">${rec.time}</span></div>`;
+    }
+  }
+  return `<div class="hw ${urg}">
+    <div class="hw-top"><div class="hw-title">${hw.title}</div><span class="badge ${bc}">${bl}</span></div>
+    <div class="hw-meta"><span>📖 ${hw.subject}</span><span>📅 ${fmtDate(hw.due)}</span>${hw.room?`<span>🏫 ห้อง ${hw.room}</span>`:''}</div>
+    <div class="hw-det">📝 ${hw.detail}</div>
+    ${fileBtn}${subInfo}
+    <div class="hw-id">🆔 ${hw.id||hw._key}${hw.status==='ปิด'?' · <span style="color:var(--orange)">ปิดรับแล้ว</span>':''}</div>
+  </div>`;
+}
+
+function renderAll(){
+  const open = hwList().filter(h=>h.status==='เปิด'&&hwVisible(h));
+  const myPend = open.filter(h=>!isSub(h._key));
+  const myDone = open.filter(h=>isSub(h._key));
+  document.getElementById('stTotal').textContent = open.length;
+  document.getElementById('stPend').textContent  = myPend.length;
+  document.getElementById('stDone').textContent  = myDone.length;
+  document.getElementById('pendingList').innerHTML = myPend.length
+    ? myPend.map(hwCard).join('')
+    : '<div class="empty"><div class="empty-icon">🎉</div><p>ส่งงานครบแล้ว!<br>你真棒！</p></div>';
+  document.getElementById('allList').innerHTML = open.length
+    ? open.map(hwCard).join('')
+    : '<div class="empty"><div class="empty-icon">📭</div><p>ยังไม่มีงาน</p></div>';
+}
+
+// ─── Render teacher report ─────────────────────────────────────────────
+function renderTeacher(){
+  if(!isTeacher) return;
+  const list = hwList();
+  let html = '';
+  list.forEach(hw => {
+    const subs = submissions[hw._key] || {};
+    const subEntries = Object.entries(subs);
+    const roomFilter = hw.room ? parseInt(hw.room) : null;
+    const totalInRoom = roomFilter ? (ROOMS[roomFilter]||[]).length : Object.keys(STUDENTS).length;
+    const pct = totalInRoom ? Math.round(subEntries.length/totalInRoom*100) : 0;
+    const days = diff(hw.due);
+    const[,bl] = badgeInfo(days,false);
+    html += `<div class="rep-hw">
+      <div class="rep-title">
+        <span>${hw.status==='ปิด'?'🔒':'📚'} ${hw.title}
+          <span style="color:#aaa;font-size:11px;font-weight:400;">[${hw.id||hw._key}] ${hw.room?'ห้อง '+hw.room:'ทุกห้อง'} · ${bl}</span>
+        </span>
+        <div style="display:flex;gap:4px;margin-left:auto;flex-shrink:0;">
+          <button class="btn btn-green btn-sm" onclick="openChecklist('${hw._key}')">☑️ บันทึก</button>
+          <button class="btn btn-orange btn-sm" onclick="openEdit('${hw._key}')">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteHW('${hw._key}','${hw.fileStoragePath||''}')">🗑️</button>
+        </div>
+      </div>
+      <div class="rep-bar"><div class="rep-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:12px;color:var(--ink2);margin-bottom:6px;">ส่งแล้ว <strong>${subEntries.length}</strong>/${totalInRoom} คน (${pct}%)</div>
+      ${subEntries.length ? subEntries.map(([uid,rec])=>{
+        const stu=STUDENTS[parseInt(uid)];
+        const onTimeBadge=rec.onTime===true?'<span class="ts-badge ts-ontime" style="font-size:10px;">✅ ตรงเวลา</span>':rec.onTime===false?'<span class="ts-badge ts-late" style="font-size:10px;">⏰ ช้า</span>':'';
+        return `<div class="sub-row" style="padding:6px 12px;">
+          <div>
+            <div class="sn">${stu?stu.n:uid} ${stu?`<span style="color:#aaa;font-size:11px;">(ม.2/${stu.r} เลขที่ ${stu.s})</span>`:''} ${onTimeBadge}</div>
+            <div class="sm">🕐 ${rec.time}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removeSub('${hw._key}','${uid}')">ลบ</button>
+        </div>`;
+      }).join('') : '<div style="font-size:12px;color:#aaa;padding:3px 0;">ยังไม่มีนักเรียนส่ง</div>'}
+    </div>`;
+  });
+  document.getElementById('teacherRep').innerHTML = html || '<div class="empty"><p>ยังไม่มีงาน</p></div>';
+}
+
+// ─── Add HW ───────────────────────────────────────────────────────────
+async function addHW(){
+  const id      = document.getElementById('fId').value.trim().toUpperCase();
+  const title   = document.getElementById('fTitle').value.trim();
+  const subject = document.getElementById('fSubj').value.trim();
+  const due     = document.getElementById('fDate').value;
+  const detail  = document.getElementById('fDetail').value.trim();
+  const room    = document.getElementById('fRoom').value.trim();
+  if(!id||!title||!subject||!due){ toast('กรุณากรอกข้อมูลให้ครบ ⚠️'); return; }
+  if(Object.values(assignments).find(h=>h.id===id)){ toast('รหัสงานนี้มีอยู่แล้ว'); return; }
+  const fileUrl = document.getElementById('fFileUrl').value.trim();
+  const fileName = fileUrl ? (fileUrl.split('/').pop().split('?')[0] || 'ไฟล์ใบงาน') : '';
+  showLoad('กำลังบันทึก...');
+  await push(ref(db,'assignments'),{id,title,subject,due,detail:detail||'-',status:'เปิด',room,fileUrl,fileName,fileStoragePath:''});
+  hideLoad();
+  ['fId','fTitle','fSubj','fDetail','fRoom','fFileUrl'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('fDate').value=tomorrow();
+  toast('เพิ่มงาน "'+title+'" แล้ว ✅');
+}
+window.addHW = addHW;
+
+// ─── Edit HW ──────────────────────────────────────────────────────────
+function openEdit(key){
+  editKey=key; const hw=assignments[key];
+  document.getElementById('eId').value    = hw.id||'';
+  document.getElementById('eSubj').value  = hw.subject||'';
+  document.getElementById('eTitle').value = hw.title||'';
+  document.getElementById('eDetail').value= hw.detail||'';
+  document.getElementById('eDate').value  = hw.due||'';
+  document.getElementById('eRoom').value  = hw.room||'';
+  document.getElementById('eStatus').value= hw.status||'เปิด';
+  document.getElementById('eFile').value  = '';
+  document.getElementById('eFileName').textContent= hw.fileName ? '📎 ไฟล์เดิม: '+hw.fileName : '';
+  document.getElementById('editModal').classList.add('open');
+}
+window.openEdit = openEdit;
+
+async function saveEdit(){
+  if(!editKey) return;
+  const hw=assignments[editKey];
+  const updated={
+    id:     document.getElementById('eId').value.trim().toUpperCase(),
+    subject:document.getElementById('eSubj').value.trim(),
+    title:  document.getElementById('eTitle').value.trim(),
+    detail: document.getElementById('eDetail').value.trim(),
+    due:    document.getElementById('eDate').value,
+    room:   document.getElementById('eRoom').value.trim(),
+    status: document.getElementById('eStatus').value,
+    fileUrl: hw.fileUrl||'', fileStoragePath: hw.fileStoragePath||'', fileName: hw.fileName||''
+  };
+  if(!updated.id||!updated.title||!updated.due){ toast('กรอกข้อมูลให้ครบ'); return; }
+
+  const newUrl = document.getElementById('eFileUrl').value.trim();
+  if(newUrl){ updated.fileUrl=newUrl; updated.fileName=newUrl.split('/').pop().split('?')[0]||'ไฟล์ใบงาน'; updated.fileStoragePath=''; }
+  showLoad('กำลังบันทึก...');
+  await update(ref(db,'assignments/'+editKey), updated);
+  hideLoad(); closeModal('editModal'); toast('บันทึกการแก้ไขแล้ว ✅');
+}
+window.saveEdit = saveEdit;
+
+// ─── Delete HW ────────────────────────────────────────────────────────
+async function deleteHW(key, storagePath){
+  const hw=assignments[key];
+  if(!confirm('ลบงาน "'+hw.title+'" ใช่ไหม?')) return;
+  showLoad('กำลังลบ...');
+  await remove(ref(db,'assignments/'+key));
+  await remove(ref(db,'submissions/'+key));
+  hideLoad(); toast('ลบงานแล้ว 🗑️');
+}
+window.deleteHW = deleteHW;
+
+// ─── Checklist ────────────────────────────────────────────────────────
+function openChecklist(key){
+  checkHwKey=key; pendingChecks=new Set();
+  const hw=assignments[key];
+  document.getElementById('checkHwInfo').textContent='📚 '+(hw?hw.title:key)+' ['+(hw?hw.id||key:key)+']';
+  const roomFilter=hw&&hw.room?parseInt(hw.room):null;
+  const roomsToShow=roomFilter?[roomFilter]:Object.keys(ROOMS).map(Number).sort((a,b)=>a-b);
+  checkRoom=roomsToShow[0];
+  const rt=document.getElementById('roomTabs');
+  rt.innerHTML=roomsToShow.map(r=>`<button class="room-tab${r===checkRoom?' active':''}" onclick="switchRoom(${r})" id="rtab${r}">ม.2/${r}</button>`).join('');
+  renderChecklist();
+  document.getElementById('checkModal').classList.add('open');
+}
+window.openChecklist = openChecklist;
+
+function switchRoom(r){
+  checkRoom=r;
+  document.querySelectorAll('.room-tab').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('rtab'+r); if(el) el.classList.add('active');
+  renderChecklist();
+}
+window.switchRoom = switchRoom;
+
+function renderChecklist(){
+  const stus=ROOMS[checkRoom]||[];
+  const hw=assignments[checkHwKey];
+  const roomFilter=hw&&hw.room?parseInt(hw.room):null;
+  const allCount=roomFilter?(ROOMS[roomFilter]||[]).length:Object.keys(STUDENTS).length;
+  const subCount=Object.keys(submissions[checkHwKey]||{}).length+pendingChecks.size;
+  const pct=allCount?Math.round(subCount/allCount*100):0;
+  document.getElementById('checkProgress').style.width=pct+'%';
+  document.getElementById('checkCount').textContent='ส่งแล้ว '+subCount+'/'+allCount+' คน ('+pct+'%)';
+  document.getElementById('stuList').innerHTML=stus.map(stu=>{
+    const already=isSub(checkHwKey,stu.id);
+    const pending=pendingChecks.has(stu.id);
+    const cls=already?'already':pending?'checked':'';
+    const icon=stu.p==='เด็กหญิง'?'🎀':'👦';
+    return `<div class="stu-item ${cls}" onclick="toggleCheck('${stu.id}',${already})">
+      <div class="stu-cb"></div>
+      <div class="stu-info">
+        <div class="stu-num">${icon} เลขที่ ${stu.s} · ${stu.id}</div>
+        <div class="stu-name">${stu.n}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCheck(stuId, already){
+  if(already) return;
+  if(pendingChecks.has(stuId)) pendingChecks.delete(stuId);
+  else pendingChecks.add(stuId);
+  renderChecklist();
+}
+window.toggleCheck = toggleCheck;
+
+function selectAll(){
+  (ROOMS[checkRoom]||[]).forEach(stu=>{ if(!isSub(checkHwKey,stu.id)) pendingChecks.add(stu.id); });
+  renderChecklist();
+}
+window.selectAll = selectAll;
+
+function clearAll(){
+  (ROOMS[checkRoom]||[]).forEach(stu=>pendingChecks.delete(stu.id));
+  renderChecklist();
+}
+window.clearAll = clearAll;
+
+async function saveChecklist(){
+  if(!pendingChecks.size){ toast('ยังไม่ได้เลือกนักเรียน'); return; }
+  const hw=assignments[checkHwKey];
+  const dueDate=hw?new Date(hw.due):null;
+  if(dueDate) dueDate.setHours(23,59,59,999);
+  const now=new Date();
+  const nowStr=now.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const onTime=dueDate?now<=dueDate:null;
+
+  showLoad('กำลังบันทึก...');
+  const updates={};
+  pendingChecks.forEach(stuId=>{
+    if(!isSub(checkHwKey,stuId)){
+      updates[`submissions/${checkHwKey}/${stuId}`]={time:nowStr,onTime,note:''};
+    }
+  });
+  await update(ref(db), updates);
+  hideLoad();
+  const lateCount=[...pendingChecks].filter(id=>onTime===false).length;
+  let msg='บันทึก '+pendingChecks.size+' คนเรียบร้อย ✅';
+  if(lateCount>0&&onTime===false) msg+=' (⏰ ส่งช้าทั้งหมด)';
+  toast(msg);
+  pendingChecks=new Set();
+  renderChecklist(); renderTeacher();
+}
+window.saveChecklist = saveChecklist;
+
+async function removeSub(hwKey, uid){
+  const stu=STUDENTS[parseInt(uid)];
+  if(!confirm('ลบบันทึกการส่งงานของ '+(stu?stu.n:uid)+' ใช่ไหม?')) return;
+  showLoad('กำลังลบ...');
+  await remove(ref(db,`submissions/${hwKey}/${uid}`));
+  hideLoad(); toast('ลบบันทึกแล้ว');
+  if(document.getElementById('checkModal').classList.contains('open')) renderChecklist();
+}
+window.removeSub = removeSub;
+
+// ─── Misc ─────────────────────────────────────────────────────────────
+function showFileName(inputId, nameId){
+  const file=document.getElementById(inputId).files[0];
+  if(!file) return;
+  document.getElementById(nameId).textContent='📎 '+file.name+' ('+(file.size/1024).toFixed(0)+' KB)';
+}
+window.showFileName = showFileName;
+
+function closeModal(id){ document.getElementById(id).classList.remove('open'); editKey=null; }
+window.closeModal = closeModal;
+
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+function tomorrow(){ const d=new Date(); d.setDate(d.getDate()+1); return d.toISOString().split('T')[0]; }
+document.getElementById('fDate').value=tomorrow();
+
+</script>
+</body>
+</html>
